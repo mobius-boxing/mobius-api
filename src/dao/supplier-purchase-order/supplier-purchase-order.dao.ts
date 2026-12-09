@@ -400,6 +400,41 @@ export class SupplierPurchaseOrderDAO {
       : null;
   }
 
+  /** Completes a sent PO once every line is completed (I-14); returns the resulting status. */
+  async settlePurchaseOrderTrx(
+    trx: Knex.Transaction,
+    purchaseOrderId: number,
+    current: string,
+  ): Promise<string> {
+    if (
+      current === "sent" &&
+      (await this.allLinesCompletedTrx(trx, purchaseOrderId))
+    ) {
+      await this.updateHeaderTrx(trx, purchaseOrderId, {
+        status: "completed",
+        completedAt: trx.fn.now(),
+      });
+      return "completed";
+    }
+    return current;
+  }
+
+  /** `FOR UPDATE` on the line of a production order (route tracking: first lock of I-16). */
+  async lockLineOfOrderTrx(
+    trx: Knex.Transaction,
+    productionOrderId: number,
+  ): Promise<
+    (ISupplierPurchaseOrderLineRow & { poStatus: string }) | null
+  > {
+    const row = await trx(LINE)
+      .join(PO, `${LINE}.purchaseOrderId`, `${PO}.id`)
+      .where(`${LINE}.productionOrderId`, productionOrderId)
+      .forUpdate(LINE)
+      .select(`${LINE}.*`, `${PO}.status as poStatus`)
+      .first();
+    return row ?? null;
+  }
+
   async allLinesCompletedTrx(
     trx: Knex.Transaction,
     purchaseOrderId: number,
@@ -659,6 +694,72 @@ export class SupplierPurchaseOrderDAO {
     return row?.id ?? -1;
   }
 
+  /** The `GET /lines` row: line + its PO, supplier, received units and default warehouse. */
+  private seguimientoLineSelect(knex: Knex) {
+    return this.lineSelect(knex)
+      .select(
+        knex.raw(
+          `jsonb_build_object('uuid', ${PO}.uuid, 'number', ${PO}.number, 'status', ${PO}.status) as "purchaseOrder"`,
+        ),
+        knex.raw(`${PO}."sentAt" as "poSentAt"`),
+        knex.raw(
+          `(SELECT COALESCE(sum(r."unitQuantity"), 0) FROM supplier_receipts r WHERE r."lineId" = ${LINE}.id) as "receivedUnits"`,
+        ),
+        knex.raw(
+          `jsonb_build_object('uuid', sup.uuid, 'code', sup.code) as "supplier"`,
+        ),
+        knex.raw(
+          `CASE WHEN dw.id IS NOT NULL THEN jsonb_build_object('uuid', dw.uuid, 'name', dw.name) END as "defaultWarehouse"`,
+        ),
+      )
+      .join(PO, `${LINE}.purchaseOrderId`, `${PO}.id`)
+      .join("machines as m", `${PO}.machineId`, "m.id")
+      .leftJoin("warehouses as dw", "m.destinationWarehouseId", "dw.id")
+      .join("suppliers as sup", `${PO}.supplierId`, "sup.id");
+  }
+
+  private mapSeguimientoLine(row: any) {
+    return {
+      ...this.mapLine(row),
+      receivedUnits: Number(row.receivedUnits),
+      purchaseOrder: { ...row.purchaseOrder, sentAt: row.poSentAt ?? null },
+      supplier: row.supplier,
+      defaultWarehouse: row.defaultWarehouse ?? null,
+    };
+  }
+
+  /**
+   * Seguimiento rows of the given production orders (route tracking): the same
+   * shape `GET /lines` serves, keyed by production order, only for lines on a
+   * sent or completed purchase order.
+   */
+  async listSeguimientoLinesByOrderIds(
+    companyId: number,
+    productionOrderIds: number[],
+  ): Promise<
+    Map<
+      number,
+      {
+        lineId: number;
+        line: ReturnType<SupplierPurchaseOrderDAO["mapSeguimientoLine"]>;
+      }
+    >
+  > {
+    const result = new Map<number, any>();
+    if (productionOrderIds.length === 0) return result;
+    const rows = await this.seguimientoLineSelect(db("tenant"))
+      .where(`${LINE}.companyId`, companyId)
+      .whereIn(`${LINE}.productionOrderId`, productionOrderIds)
+      .whereIn(`${PO}.status`, ["sent", "completed"]);
+    for (const row of rows) {
+      result.set(row.productionOrderId, {
+        lineId: row.id,
+        line: this.mapSeguimientoLine(row),
+      });
+    }
+    return result;
+  }
+
   /** `GET /lines` — Seguimiento: lines of `sent` and `completed` purchase orders. */
   async listLines(
     req: Request,
@@ -716,28 +817,7 @@ export class SupplierPurchaseOrderDAO {
       return q;
     };
 
-    const dataQuery = applyExtra(
-      this.lineSelect(knex)
-        .select(
-          knex.raw(
-            `jsonb_build_object('uuid', ${PO}.uuid, 'number', ${PO}.number, 'status', ${PO}.status) as "purchaseOrder"`,
-          ),
-          knex.raw(`${PO}."sentAt" as "poSentAt"`),
-          knex.raw(
-            `(SELECT COALESCE(sum(r."unitQuantity"), 0) FROM supplier_receipts r WHERE r."lineId" = ${LINE}.id) as "receivedUnits"`,
-          ),
-          knex.raw(
-            `jsonb_build_object('uuid', sup.uuid, 'code', sup.code) as "supplier"`,
-          ),
-          knex.raw(
-            `CASE WHEN dw.id IS NOT NULL THEN jsonb_build_object('uuid', dw.uuid, 'name', dw.name) END as "defaultWarehouse"`,
-          ),
-        )
-        .join(PO, `${LINE}.purchaseOrderId`, `${PO}.id`)
-        .join("machines as m", `${PO}.machineId`, "m.id")
-        .leftJoin("warehouses as dw", "m.destinationWarehouseId", "dw.id")
-        .join("suppliers as sup", `${PO}.supplierId`, "sup.id"),
-    );
+    const dataQuery = applyExtra(this.seguimientoLineSelect(knex));
     if (sortByStatus) {
       const dir =
         String(req.query.sortOrder).toLowerCase() === "desc" ? "desc" : "asc";
@@ -756,13 +836,7 @@ export class SupplierPurchaseOrderDAO {
     const totalCount = parseInt(totalResult?.count as string) || 0;
     return {
       success: true,
-      data: rows.map((row: any) => ({
-        ...this.mapLine(row),
-        receivedUnits: Number(row.receivedUnits),
-        purchaseOrder: { ...row.purchaseOrder, sentAt: row.poSentAt ?? null },
-        supplier: row.supplier,
-        defaultWarehouse: row.defaultWarehouse ?? null,
-      })),
+      data: rows.map((row: any) => this.mapSeguimientoLine(row)),
       page: parsedQuery.page,
       limit: parsedQuery.limit,
       count: rows.length,

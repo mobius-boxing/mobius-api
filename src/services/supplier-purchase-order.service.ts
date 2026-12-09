@@ -40,6 +40,12 @@ import {
 } from "../dto/input/supplier-purchase-order";
 import { parseQueryParams } from "../utils/queryBuilder";
 import { assertUuidParam, parseEnumParam } from "../utils/query-params";
+import {
+  applyLineFactorTrx,
+  guardLineWriteTrx,
+  onLineCompletedTrx,
+  routeFinishedTrx,
+} from "./production-tracking.service";
 
 export type ServiceResult<T> =
   | { ok: true; data: T }
@@ -621,6 +627,16 @@ export async function sendPurchaseOrder(
   await dao.transaction(async (trx) => {
     for (const { lineId, patch } of snapshots)
       await dao.updateLineTrx(trx, lineId, patch);
+    for (const { productionOrderId, lineId } of views) {
+      const snapshot = snapshots.find((x) => x.lineId === lineId);
+      if (snapshot) {
+        await applyLineFactorTrx(
+          trx,
+          productionOrderId,
+          snapshot.patch.sheetsPerUnit as number,
+        );
+      }
+    }
     await dao.updateHeaderTrx(trx, po.id, {
       status: "sent",
       sentAt: trx.fn.now(),
@@ -673,23 +689,11 @@ type LineOutcome = {
 };
 
 /** Completes the PO in the same transaction as its last line (I-14). */
-async function settlePurchaseOrderTrx(
+const settlePurchaseOrderTrx = (
   trx: Knex.Transaction,
   purchaseOrderId: number,
   current: string,
-): Promise<string> {
-  if (
-    current === "sent" &&
-    (await dao.allLinesCompletedTrx(trx, purchaseOrderId))
-  ) {
-    await dao.updateHeaderTrx(trx, purchaseOrderId, {
-      status: "completed",
-      completedAt: trx.fn.now(),
-    });
-    return "completed";
-  }
-  return current;
-}
+): Promise<string> => dao.settlePurchaseOrderTrx(trx, purchaseOrderId, current);
 
 export async function registerReceipt(
   companyId: number,
@@ -710,6 +714,13 @@ export async function registerReceipt(
     ): Promise<ServiceResult<{ receipt: ISupplierReceipt } & LineOutcome>> => {
       const line = await dao.lockLineTrx(trx, lineUuid, companyId);
       if (!line) return fail(404, "Line not found");
+      // First: the route end closes the line and may complete the PO, and the
+      // caller must learn why, not just that the PO is no longer sent.
+      const routeFinished = await guardLineWriteTrx(
+        trx,
+        line.productionOrderId,
+      );
+      if (routeFinished) return routeFinished;
       if (line.poStatus !== "sent") {
         return fail(
           409,
@@ -764,6 +775,9 @@ export async function registerReceipt(
           ? { completedAt: trx.fn.now(), completedByUser: username }
           : {}),
       });
+      if (completes) {
+        await onLineCompletedTrx(trx, line.productionOrderId, username);
+      }
       const poStatus = completes
         ? await settlePurchaseOrderTrx(trx, line.purchaseOrderId, line.poStatus)
         : line.poStatus;
@@ -792,6 +806,21 @@ export async function closeLine(
   return dao.transaction(async (trx): Promise<ServiceResult<LineOutcome>> => {
     const line = await dao.lockLineTrx(trx, lineUuid, companyId);
     if (!line) return fail(404, "Line not found");
+    const routeFinished = await routeFinishedTrx(trx, line.productionOrderId);
+    // The route end already closed this line (or it was closed before): idempotent.
+    if (routeFinished && line.completedAt != null) {
+      return {
+        ok: true,
+        data: {
+          line: (await dao.getLineViewTrx(trx, line.id)).line,
+          purchaseOrder: {
+            uuid: line.poUuid,
+            number: line.poNumber,
+            status: line.poStatus,
+          },
+        },
+      };
+    }
     if (line.poStatus !== "sent") {
       return fail(
         409,
@@ -806,6 +835,10 @@ export async function closeLine(
       completedAt: trx.fn.now(),
       completedByUser: username,
     });
+    // On a finished route the supplier step is already closed: no I-9 replay.
+    if (!routeFinished) {
+      await onLineCompletedTrx(trx, line.productionOrderId, username);
+    }
     const poStatus = await settlePurchaseOrderTrx(
       trx,
       line.purchaseOrderId,

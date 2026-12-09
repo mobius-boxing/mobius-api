@@ -85,6 +85,7 @@ export const MACHINE_TYPE_LABELS = {
   requiresPlate: "Requiere clis\u00e9",
   corrugated: "Corrugado",
   isSupplier: "Proveedor",
+  convertsToUnits: "Convierte planchas en cajas",
   generatesSheets: "Genera l\u00e1minas",
 };
 
@@ -97,6 +98,7 @@ export class MachineTypeCreateInputDTO {
   attribute?: string | null;
   corrugated?: boolean;
   isSupplier?: boolean;
+  convertsToUnits?: boolean;
   generatesSheets?: boolean;
 
   constructor(data: Record<string, unknown>) {
@@ -108,6 +110,7 @@ export class MachineTypeCreateInputDTO {
     this.attribute = source.attribute as string | null | undefined;
     this.corrugated = source.corrugated as boolean | undefined;
     this.isSupplier = source.isSupplier as boolean | undefined;
+    this.convertsToUnits = source.convertsToUnits as boolean | undefined;
     this.generatesSheets = source.generatesSheets as boolean | undefined;
   }
 
@@ -145,6 +148,7 @@ export class MachineTypeCreateInputDTO {
         "requiresPlate",
         "corrugated",
         "isSupplier",
+        "convertsToUnits",
         "generatesSheets",
       ] as const;
       for (const flag of flags) {

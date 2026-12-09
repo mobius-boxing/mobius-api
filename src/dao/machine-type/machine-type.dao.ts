@@ -2,6 +2,7 @@ import { Request } from "express";
 import { db } from "../../database/registry";
 import { IDataPaginator } from "../../database/d.types";
 import { toCountOut } from "../../utils/numbers";
+import { ProductionOrderStepDAO } from "../production-order-step/production-order-step.dao";
 import { IMachineType } from "../../interfaces/machine/machine.interfaces";
 import {
   parseQueryParams,
@@ -61,6 +62,7 @@ export class MachineTypeDAO {
         attribute: item.attribute ?? null,
         corrugated: item.corrugated ?? false,
         isSupplier: item.isSupplier ?? false,
+        convertsToUnits: item.convertsToUnits ?? false,
         generatesSheets: item.generatesSheets ?? null,
       })
       .returning("*");
@@ -103,15 +105,27 @@ export class MachineTypeDAO {
       "attribute",
       "corrugated",
       "isSupplier",
+      "convertsToUnits",
       "generatesSheets",
     ] as const) {
       if (item[key] !== undefined) updateData[key] = item[key];
     }
     updateData.updatedAt = knex.fn.now();
-    const [row] = await knex(this.tableName)
-      .where("id", id)
-      .update(updateData)
-      .returning("*");
+    // D-20: a flag change re-derives the pending steps in the same commit.
+    const row = await knex.transaction(async (trx) => {
+      const [updated] = await trx(this.tableName)
+        .where("id", id)
+        .update(updateData)
+        .returning("*");
+      if (updated && item.convertsToUnits !== undefined) {
+        await new ProductionOrderStepDAO().rederivePendingForMachineTypeTrx(
+          trx,
+          id,
+          updated.convertsToUnits === true,
+        );
+      }
+      return updated;
+    });
     return row ? this.mapToInterface(row) : null;
   }
 
@@ -173,6 +187,7 @@ export class MachineTypeDAO {
       attribute: record.attribute,
       corrugated: record.corrugated,
       isSupplier: record.isSupplier ?? false,
+      convertsToUnits: record.convertsToUnits ?? false,
       generatesSheets: record.generatesSheets,
       legacyId: record.legacyId,
       createdAt: record.createdAt,

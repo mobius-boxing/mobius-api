@@ -44,7 +44,7 @@ const LIST_PARAMS = [
   "companyId",
 ] as const;
 
-/** Read-only: rows are written only by the receipt transaction (I-13). */
+/** Rows are written by the receipt transaction (I-13) and the route-tracking finish. */
 export class ProductStockDAO {
   /** Inside the caller's receipt transaction. */
   async insertTrx(
@@ -100,6 +100,8 @@ export class ProductStockDAO {
 
     const applyExtra = (q: Knex.QueryBuilder): Knex.QueryBuilder => {
       applyCompanyScope(q, TABLE, companyId);
+      // D-30: rows emptied by a route finish leave the list.
+      q.where(`${TABLE}.quantity`, ">", 0);
       if (warehouseId !== undefined)
         q.where(`${TABLE}.warehouseId`, warehouseId);
       if (productId !== undefined) q.where(`${TABLE}.productId`, productId);

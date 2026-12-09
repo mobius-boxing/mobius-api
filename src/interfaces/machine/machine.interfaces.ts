@@ -9,6 +9,7 @@ export interface IMachineType {
   attribute?: string | null;
   corrugated: boolean;
   isSupplier?: boolean;
+  convertsToUnits?: boolean;
   generatesSheets?: boolean | null;
   legacyId?: number | null;
   createdAt?: Date;

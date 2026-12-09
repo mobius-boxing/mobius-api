@@ -243,3 +243,121 @@ export class GenerateOrdersInputDTO {
     return this;
   }
 }
+
+const TRACKING_UUID =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+const asBody = (data: unknown): Record<string, unknown> =>
+  data !== null && typeof data === "object" && !Array.isArray(data)
+    ? (data as Record<string, unknown>)
+    : {};
+
+/** Absent or null → undefined; anything else must be a uuid. */
+function optionalUuid(value: unknown, name: string): string | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (typeof value !== "string" || !TRACKING_UUID.test(value.trim())) {
+    throw new Error(`${name} must be a uuid`);
+  }
+  return value.trim();
+}
+
+function nonNegative(value: unknown, name: string): number {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
+    throw new Error(`${name} must be a number greater than or equal to zero`);
+  }
+  return value;
+}
+
+function boundedText(value: unknown, name: string, max: number): string {
+  if (typeof value !== "string" || value.trim() === "") {
+    throw new Error(`${name} is required`);
+  }
+  const text = value.trim();
+  if (text.length > max) {
+    throw new Error(`${name} must be at most ${max} characters`);
+  }
+  return text;
+}
+
+const REPORT_SERVER_OWNED = [
+  "reportedByUser",
+  "inputQuantity",
+  "unit",
+  "voidedAt",
+  "voidedByUser",
+] as const;
+
+/** `POST /production-orders/:uuid/steps/:stepUuid/reports` (route tracking). */
+export class ProductionReportCreateInputDTO {
+  producedQuantity!: number;
+  wasteQuantity = 0;
+  machineUuid?: string;
+  operator?: string;
+  notes?: string | null;
+  reportedAt?: string;
+  confirmMismatch = false;
+  warehouseUuid?: string;
+
+  constructor(private readonly data: unknown) {}
+
+  public build(): this {
+    const body = asBody(this.data);
+    for (const key of REPORT_SERVER_OWNED) {
+      if (key in body) throw new Error(`${key} is server-owned`);
+    }
+    this.producedQuantity = nonNegative(
+      body.producedQuantity,
+      "producedQuantity",
+    );
+    if (body.wasteQuantity !== undefined) {
+      this.wasteQuantity = nonNegative(body.wasteQuantity, "wasteQuantity");
+    }
+    if (!(this.producedQuantity + this.wasteQuantity > 0)) {
+      throw new Error("producedQuantity + wasteQuantity must be greater than zero");
+    }
+    this.machineUuid = optionalUuid(body.machineUuid, "machineUuid");
+    this.warehouseUuid = optionalUuid(body.warehouseUuid, "warehouseUuid");
+    if (body.operator !== undefined) {
+      this.operator = boundedText(body.operator, "operator", 100);
+    }
+    if (body.notes !== undefined) {
+      if (body.notes === null || body.notes === "") this.notes = null;
+      else if (typeof body.notes !== "string")
+        throw new Error("notes must be text");
+      else this.notes = body.notes;
+    }
+    if (body.reportedAt !== undefined) {
+      if (
+        typeof body.reportedAt !== "string" ||
+        Number.isNaN(new Date(body.reportedAt).getTime())
+      ) {
+        throw new Error("reportedAt must be an ISO date");
+      }
+      this.reportedAt = body.reportedAt;
+    }
+    if (body.confirmMismatch !== undefined) {
+      if (typeof body.confirmMismatch !== "boolean")
+        throw new Error("confirmMismatch must be a boolean");
+      this.confirmMismatch = body.confirmMismatch;
+    }
+    return this;
+  }
+}
+
+/** `POST /production-orders/:uuid/steps/:stepUuid/skip` (route tracking). */
+export class StepSkipInputDTO {
+  reason!: string;
+  warehouseUuid?: string;
+
+  constructor(private readonly data: unknown) {}
+
+  public build(): this {
+    const body = asBody(this.data);
+    for (const key of ["skipReason", "closedByUser", "closedAt", "status"]) {
+      if (key in body) throw new Error(`${key} is server-owned`);
+    }
+    this.reason = boundedText(body.reason, "reason", 500);
+    this.warehouseUuid = optionalUuid(body.warehouseUuid, "warehouseUuid");
+    return this;
+  }
+}

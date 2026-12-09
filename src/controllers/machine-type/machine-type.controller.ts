@@ -72,9 +72,22 @@ export class MachineTypeController extends BaseCrudController<IMachineType> {
   protected async beforeUpdate(
     inputDTO: any,
     existingId: number,
-    _req: Request,
+    req: Request,
     res: Response,
   ): Promise<any | null> {
+    if (
+      inputDTO.isSupplier !== undefined ||
+      inputDTO.convertsToUnits !== undefined
+    ) {
+      const existing = await this.dao.getByUuid(req.params.uuid);
+      const isSupplier = inputDTO.isSupplier ?? existing?.isSupplier ?? false;
+      const converts =
+        inputDTO.convertsToUnits ?? existing?.convertsToUnits ?? false;
+      if (isSupplier && converts) {
+        this.sendSupplierCannotConvert(res);
+        return null;
+      }
+    }
     if (inputDTO.isSupplier === false) {
       const mapped = await this.dao.countMachinesWithSupplier(existingId);
       if (mapped > 0) {
@@ -90,11 +103,23 @@ export class MachineTypeController extends BaseCrudController<IMachineType> {
     return inputDTO;
   }
 
+  private sendSupplierCannotConvert(res: Response): void {
+    res.status(400).json({
+      success: false,
+      code: "SUPPLIER_CANNOT_CONVERT",
+      message: "A supplier machine type cannot convert sheets into boxes.",
+    });
+  }
+
   protected async beforeCreate(
     inputDTO: any,
     req: Request,
     res: Response,
   ): Promise<any | null> {
+    if (inputDTO.isSupplier === true && inputDTO.convertsToUnits === true) {
+      this.sendSupplierCannotConvert(res);
+      return null;
+    }
     const company = getCompanyForCreate(req);
     if (!company.success) {
       res.status(400).json({ success: false, message: company.message });

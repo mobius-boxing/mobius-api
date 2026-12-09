@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { ProductionOrderController } from "../../controllers/production-order/production-order.controller";
+import { ProductionTrackingController } from "../../controllers/production-order/production-tracking.controller";
 import {
   LifecycleAction,
   LifecycleMachine,
@@ -16,6 +17,8 @@ import { sensitiveProductionOrderDeletionRateLimiter } from "../../middlewares/r
 /** Catalogue codes; both already ship in permissions-catalog.ts. */
 const EDIT = "production-orders.edit";
 const GENERATE = "production-orders.generate";
+/** Route tracking reuses the receipt permission (model D-16). */
+const RECEIVE = "supplier-orders.receive";
 
 /**
  * `/:uuid/<path>` → the machine and action it stamps. Manual creation and
@@ -58,6 +61,8 @@ export class ProductionOrdersRouter {
   public router: Router = Router();
   private readonly controller: ProductionOrderController =
     new ProductionOrderController();
+  private readonly tracking: ProductionTrackingController =
+    new ProductionTrackingController();
 
   constructor() {
     this.initRoutes();
@@ -85,6 +90,21 @@ export class ProductionOrdersRouter {
       requirePermission(GENERATE),
       apiRateLimiter,
       this.controller.generate.bind(this.controller),
+    );
+    this.router.get(
+      "/tracking",
+      authenticate,
+      requirePermission(RECEIVE, { allowReadOnly: true }),
+      validatePagination,
+      apiRateLimiter,
+      this.tracking.getTracking.bind(this.tracking),
+    );
+    this.router.get(
+      "/tracking/summary",
+      authenticate,
+      requirePermission(RECEIVE, { allowReadOnly: true }),
+      apiRateLimiter,
+      this.tracking.getSummary.bind(this.tracking),
     );
     this.router.post(
       "/",
@@ -116,6 +136,50 @@ export class ProductionOrdersRouter {
       validateUUID(),
       sensitiveProductionOrderDeletionRateLimiter,
       this.controller.delete.bind(this.controller),
+    );
+
+    this.router.get(
+      "/:uuid/steps",
+      authenticate,
+      requirePermission(RECEIVE, { allowReadOnly: true }),
+      validateUUID(),
+      apiRateLimiter,
+      this.tracking.getSteps.bind(this.tracking),
+    );
+    this.router.post(
+      "/:uuid/steps/:stepUuid/reports",
+      authenticate,
+      requirePermission(RECEIVE),
+      validateUUID(),
+      validateUUID("stepUuid"),
+      apiRateLimiter,
+      this.tracking.createReport.bind(this.tracking),
+    );
+    this.router.post(
+      "/:uuid/steps/:stepUuid/skip",
+      authenticate,
+      requirePermission(RECEIVE),
+      validateUUID(),
+      validateUUID("stepUuid"),
+      apiRateLimiter,
+      this.tracking.skipStep.bind(this.tracking),
+    );
+    this.router.post(
+      "/:uuid/reports/:reportUuid/void",
+      authenticate,
+      requirePermission(RECEIVE),
+      validateUUID(),
+      validateUUID("reportUuid"),
+      apiRateLimiter,
+      this.tracking.voidReport.bind(this.tracking),
+    );
+    this.router.get(
+      "/:uuid/label",
+      authenticate,
+      requirePermission(RECEIVE, { allowReadOnly: true }),
+      validateUUID(),
+      apiRateLimiter,
+      this.tracking.getLabel.bind(this.tracking),
     );
 
     // The six lifecycle verbs. No request body on any of them.

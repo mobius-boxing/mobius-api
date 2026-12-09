@@ -17,6 +17,7 @@ import { OrderDeliveryService } from "./order-delivery.service";
 import { AppConfigService } from "./app-config.service";
 import { CodeGeneratorService, CODE_SCOPES } from "./code-generator.service";
 import { validateProductionOrder } from "./production-order-validator.service";
+import { snapshotStepsTrx } from "./production-tracking.service";
 import { type CompanyScope } from "../utils/daoScope";
 
 /**
@@ -323,6 +324,11 @@ export class ProductionOrderGenerationService {
             salesOrder.orderDataNumber,
           );
           const inserted = await this.dao.insertTrx(trx, { ...row, number });
+          // I-2: the route snapshot is born in the same transaction.
+          await snapshotStepsTrx(trx, {
+            ...inserted,
+            quantity: Number(inserted.quantity),
+          });
           generated.push(this.dao.mapToInterface(inserted));
         }
 

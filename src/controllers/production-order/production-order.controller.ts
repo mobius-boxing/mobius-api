@@ -30,6 +30,12 @@ import { autoFulfillIfComplete } from "../../services/sales-order-fulfillment.se
 import { setAuditAction } from "../../database/audit-context";
 import { companyFilterScope, type CompanyScope } from "../../utils/daoScope";
 import { getOrderCorrugatorState } from "../../services/corrugator/plan.service";
+import {
+  manualUncompleteBlockedTrx,
+  resnapshotForUpdate,
+  snapshotStepsForOrder,
+} from "../../services/production-tracking.service";
+import { v4 as uuidv4 } from "uuid";
 
 /** uuid body field → { table it lives in, numeric column it resolves to }. */
 const REFERENCES: Record<string, { table: string; idKey: string }> = {
@@ -358,6 +364,30 @@ export class ProductionOrderController extends BaseCrudController<IProductionOrd
     return payload;
   }
 
+  /**
+   * The base create plus the route snapshot (I-2). `beforeCreate` always sets
+   * `companyId`, so the base class's company-injection branch never applies
+   * here and is not repeated.
+   */
+  public async create(
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> {
+    try {
+      const dto = await this.buildCreateDTO(req, res, next);
+      if (dto === null) return;
+      const payload = await this.beforeCreate(dto, req, res);
+      if (payload === null) return;
+      const created = await this.dao.create({ uuid: uuidv4(), ...payload });
+      const createdId = (created as { id?: number }).id;
+      if (createdId !== undefined) await snapshotStepsForOrder(createdId);
+      res.status(201).json({ success: true, data: created });
+    } catch (err: any) {
+      next(err);
+    }
+  }
+
   // ── Update ───────────────────────────────────────────────────────────────
   protected async beforeUpdate(
     inputDTO: ProductionOrderUpdateInputDTO,
@@ -400,6 +430,27 @@ export class ProductionOrderController extends BaseCrudController<IProductionOrd
     // edit of an order that already exists.
     if (!(await this.runValidator(row, routeId, companyId, false, res))) {
       return null;
+    }
+
+    if (
+      (inputDTO.sent("routeUuid") || inputDTO.sent("productUuid")) &&
+      row.productId != null
+    ) {
+      const resnapshot = await resnapshotForUpdate(existing.id as number, {
+        routeId:
+          refs.routeId !== undefined
+            ? refs.routeId
+            : ((existing.routeId ?? null) as number | null),
+        productId: row.productId,
+      });
+      if (!resnapshot.ok) {
+        res.status(resnapshot.status).json({
+          success: false,
+          code: resnapshot.code,
+          message: resnapshot.message,
+        });
+        return null;
+      }
     }
 
     this.attachWarnings(res, await this.buildWarnings(row));
@@ -674,6 +725,10 @@ export class ProductionOrderController extends BaseCrudController<IProductionOrd
           // un-fulfill the pedido, because Procusto reacts to `OrdenCumplida`
           // and ships no reverse event (HandlerEventosPC.cs:20-52). Symmetry
           // here would be a parity regression, not a fix.
+          if (machine === "completion" && action === "cancel") {
+            const blocked = await manualUncompleteBlockedTrx(trx, existingId);
+            if (blocked) return { blocked };
+          }
           const updated = await this.dao.setLifecycleTrx(
             trx,
             existingId,
@@ -693,6 +748,14 @@ export class ProductionOrderController extends BaseCrudController<IProductionOrd
           return updated;
         });
 
+        if (row && "blocked" in row) {
+          res.status(row.blocked.status).json({
+            success: false,
+            code: row.blocked.code,
+            message: row.blocked.message,
+          });
+          return;
+        }
         const updated = row
           ? await this.dao.getByUuid(row.uuid, companyScope)
           : null;

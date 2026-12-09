@@ -26,6 +26,14 @@ jest.mock("../../../database/registry", () => ({
   }),
 }));
 
+// The route snapshot (terminadora-route-tracking I-2) writes through its own
+// DAO inside the generation transaction; this file pins numbering and the
+// field copy set, so the snapshot is stubbed like the registry above.
+jest.mock("../../../services/production-tracking.service", () => ({
+  __esModule: true,
+  snapshotStepsTrx: async () => undefined,
+}));
+
 import {
   ProductionOrderGenerationService,
   evaluateGuards,
