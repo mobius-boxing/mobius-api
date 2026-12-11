@@ -128,7 +128,7 @@ export class QuotationDAO {
           `jsonb_build_object('uuid', cust.uuid, 'name', cust.name) as "customer"`,
         ),
         knex.raw(
-          `jsonb_build_object('uuid', prod.uuid, 'code', prod.code, 'description', prod.description) as "product"`,
+          `jsonb_build_object('uuid', prod.uuid, 'code', prod.code, 'description', prod.description, 'approved', prod."productApprovalAt" IS NOT NULL) as "product"`,
         ),
         knex.raw(
           `CASE WHEN so.id IS NOT NULL THEN jsonb_build_object('uuid', so.uuid, 'number', so.number) END as "salesOrder"`,

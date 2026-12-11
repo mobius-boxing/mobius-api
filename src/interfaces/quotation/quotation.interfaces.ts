@@ -16,6 +16,7 @@ export interface IQuotation extends Partial<IDeliverySummary> {
     uuid: string;
     code: string;
     description: string | null;
+    approved: boolean;
   } | null;
   quantity?: number;
   price?: number;

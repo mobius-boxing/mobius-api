@@ -231,6 +231,14 @@ export class ProductionOrderGenerationService {
       oneOrderPerSalesOrder: config.oneOrderPerSalesOrder,
       defaultRow,
       defaultRows,
+      product:
+        salesOrder.productUuid && salesOrder.productCode
+          ? {
+              uuid: salesOrder.productUuid,
+              code: salesOrder.productCode,
+              approved: salesOrder.productApproved === true,
+            }
+          : null,
     };
   }
 

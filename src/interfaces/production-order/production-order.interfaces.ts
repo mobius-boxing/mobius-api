@@ -125,6 +125,8 @@ export interface IGenerationEligibility {
    * then `[defaultRow]`.
    */
   defaultRows: IPromisedQuantity[];
+  /** Null when the pedido has no product. */
+  product: { uuid: string; code: string; approved: boolean } | null;
 }
 
 /** Nested reference on the outward surface: uuid plus a label field or two. */

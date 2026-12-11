@@ -199,6 +199,8 @@ export interface ILockedSalesOrder {
   purchaseOrderImageFileUuid: string | null;
   productId: number | null;
   productCode: string | null;
+  productUuid?: string | null;
+  productApproved?: boolean;
   orderDataNumber: string | null;
 }
 
@@ -486,11 +488,16 @@ export class ProductionOrderDAO {
           .first()
       : null;
     const product = row.productId
-      ? await knex("products").where("id", row.productId).select("code").first()
+      ? await knex("products")
+          .where("id", row.productId)
+          .select("uuid", "code", "productApprovalAt")
+          .first()
       : null;
 
     return {
       productCode: product?.code ?? null,
+      productUuid: product?.uuid ?? null,
+      productApproved: product ? product.productApprovalAt != null : undefined,
       id: row.id,
       uuid: row.uuid,
       companyId: row.companyId,
