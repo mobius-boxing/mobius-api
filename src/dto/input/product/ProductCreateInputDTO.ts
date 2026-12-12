@@ -43,6 +43,16 @@ const NUMERIC_KEYS = [
 
 const INT_KEYS = ["colorCount", "labelsPerPallet"] as const;
 
+const INT4_MAX = 2147483647;
+
+/** Integer >= 1 or null (null / "" clears); handled apart from INT_KEYS so those keep toIntInput's semantics. */
+const PALLETIZING_KEYS = [
+  "boxesPerPackage",
+  "packagesPerPallet",
+  "packagesPerLevel",
+  "levelsPerPallet",
+] as const;
+
 const BOOL_KEYS = [
   "symmetricScoreLines",
   "printCode",
@@ -126,6 +136,7 @@ export const LEGACY_KEYS = ["initialPart"] as const;
 
 type NumericKey = (typeof NUMERIC_KEYS)[number];
 type IntKey = (typeof INT_KEYS)[number];
+type PalletizingKey = (typeof PALLETIZING_KEYS)[number];
 type BoolKey = (typeof BOOL_KEYS)[number];
 type TextKey = (typeof TEXT_KEYS)[number];
 type RefKey = (typeof REF_KEYS)[number];
@@ -147,12 +158,21 @@ function mergeLegacyInitialPart(data: any): Record<string, unknown> {
   return body;
 }
 
+/** null / "" clear the column; anything not a finite number becomes NaN so validateShared rejects it. */
+function toPalletizingInput(v: unknown): number | null {
+  if (v === null || v === "") return null;
+  if (typeof v === "number") return v;
+  if (typeof v === "string" && v.trim() !== "") return Number(v);
+  return Number.NaN;
+}
+
 /**
  * Closed allow-list DTO (no index signature — a dynamic assignment must go
  * through an explicit cast, and consumer typos fail to compile).
  */
 class ProductBaseInputDTO implements Partial<
   Record<NumericKey | IntKey, number> &
+    Record<PalletizingKey, number | null> &
     Record<BoolKey, boolean> &
     Record<TextKey, string> &
     Record<RefKey, string | null>
@@ -205,6 +225,10 @@ class ProductBaseInputDTO implements Partial<
   // Integer
   colorCount?: number;
   labelsPerPallet?: number;
+  boxesPerPackage?: number | null;
+  packagesPerPallet?: number | null;
+  packagesPerLevel?: number | null;
+  levelsPerPallet?: number | null;
   // Boolean
   symmetricScoreLines?: boolean;
   printCode?: boolean;
@@ -297,6 +321,8 @@ class ProductBaseInputDTO implements Partial<
       const v = toIntInput(data[key]);
       if (v !== undefined) self[key] = v;
     }
+    for (const key of PALLETIZING_KEYS)
+      if (data[key] !== undefined) self[key] = toPalletizingInput(data[key]);
     for (const key of BOOL_KEYS)
       if (data[key] !== undefined) self[key] = data[key] === true;
     for (const key of TEXT_KEYS)
@@ -327,6 +353,17 @@ class ProductBaseInputDTO implements Partial<
         "additionalSheetLength",
         "Additional sheet length must be non-negative",
       ); // V6
+    for (const key of PALLETIZING_KEYS) {
+      const value = this[key];
+      if (
+        value != null &&
+        !(Number.isInteger(value) && value >= 1 && value <= INT4_MAX)
+      )
+        throw new FieldValidationError(
+          key,
+          `${key} must be a whole number between 1 and ${INT4_MAX}`,
+        );
+    }
     for (const key of ["corrugationScoreLines", "printScoreLines"] as const) {
       const value = this[key];
       if (value != null && value !== "" && !SCORE_LINES_PATTERN.test(value))

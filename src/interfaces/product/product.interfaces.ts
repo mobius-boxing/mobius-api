@@ -79,6 +79,10 @@ export interface IProduct {
   inks?: string | null;
   labelsPerPallet?: number | null;
   labelText?: string | null;
+  boxesPerPackage?: number | null;
+  packagesPerPallet?: number | null;
+  packagesPerLevel?: number | null;
+  levelsPerPallet?: number | null;
 
   printCode?: boolean;
   printDate?: boolean;

@@ -1235,8 +1235,15 @@ export async function getLabel(
       orderedQuantity: Number(source.quantity),
       finishedQuantity,
       product: {
+        uuid: source.productUuid,
         code: source.productCode,
         description: source.productDescription ?? null,
+        palletizing: {
+          boxesPerPackage: source.productBoxesPerPackage ?? null,
+          packagesPerPallet: source.productPackagesPerPallet ?? null,
+          packagesPerLevel: source.productPackagesPerLevel ?? null,
+          levelsPerPallet: source.productLevelsPerPallet ?? null,
+        },
       },
       route: steps.map((s) => ({
         number: s.number,

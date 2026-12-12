@@ -118,7 +118,14 @@ const RECIPE_NUMERIC_COLUMNS = [
   "associatedQuantity",
 ] as const;
 
-const RECIPE_INT_COLUMNS = ["colorCount", "labelsPerPallet"] as const;
+const RECIPE_INT_COLUMNS = [
+  "colorCount",
+  "labelsPerPallet",
+  "boxesPerPackage",
+  "packagesPerPallet",
+  "packagesPerLevel",
+  "levelsPerPallet",
+] as const;
 
 const RECIPE_BOOL_COLUMNS = [
   "symmetricScoreLines",

@@ -114,7 +114,17 @@ export interface IPalletLabelData {
   salesOrder: { number: string; purchaseOrder: string | null } | null;
   orderedQuantity: number;
   finishedQuantity: number | null;
-  product: { code: string; description: string | null };
+  product: {
+    uuid: string;
+    code: string;
+    description: string | null;
+    palletizing: {
+      boxesPerPackage: number | null;
+      packagesPerPallet: number | null;
+      packagesPerLevel: number | null;
+      levelsPerPallet: number | null;
+    };
+  };
   route: { number: number; name: string; status: StepStatus }[];
   palletization: {
     uuid: string;
