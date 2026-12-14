@@ -48,6 +48,7 @@ export const AUDIT_EXCLUDED: ReadonlySet<string> = new Set([
   "countdown_reminder_runs", // job output: one claim row per calendar day
   "countdown_reminder_digests", // job output
   "refresh_sessions", // rotates every few minutes per tab; the revoking admin actions are audited on their own tables
+  "usage_sessions", // telemetry rows, archived and deleted after 60 days; holds no typed values
   "nf_node_runs", // per-node execution log of a run that is itself audited
 ]);
 

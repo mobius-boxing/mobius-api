@@ -55,6 +55,7 @@ export const createRateLimiter = (
   windowMinutes: number,
   message?: string,
   routeKey?: string,
+  skip?: Options["skip"],
 ) => {
   const resolvedMessage =
     message || "Too many requests. Please try again later.";
@@ -68,6 +69,7 @@ export const createRateLimiter = (
     // SECURITY (H3): do NOT skip on errors — fail closed.
     keyGenerator: makeKeyGenerator(routeKey),
     handler: jsonHandler(resolvedMessage),
+    ...(skip ? { skip } : {}),
   };
 
   return rateLimit(options);
@@ -115,6 +117,16 @@ export const globalRateLimiter = createRateLimiter(
   15,
   "Rate limit exceeded. Please try again later.",
   "global",
+  // Telemetry batches are background traffic with their own per-user bucket;
+  // counting them here would eat the budget of a plant sharing one NAT IP.
+  (req) => req.path.startsWith("/api/telemetry"),
+);
+
+export const telemetryRateLimiter = createRateLimiter(
+  envMax("TELEMETRY", 120),
+  15,
+  "Telemetry rate limit exceeded.",
+  "telemetry",
 );
 
 export const sensitiveRateLimiter = createRateLimiter(

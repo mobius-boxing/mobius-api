@@ -8,6 +8,10 @@ import {
   startNodeFilesWorker,
   stopNodeFilesWorker,
 } from "./services/node-files/node-files-worker";
+import {
+  startUsageArchiveScheduler,
+  stopUsageArchiveScheduler,
+} from "./services/usage-archive.service";
 import { sweepStaleSolves } from "./services/corrugator/plan.service";
 dotenv.config();
 
@@ -49,6 +53,7 @@ const PORT: number = parseInt(envPort);
   if (process.env.NODE_ENV !== "test") {
     startReminderScheduler();
     startNodeFilesWorker();
+    startUsageArchiveScheduler();
     // I-14: a `solving` plan whose worker never reported back (crash, kill -9)
     // becomes `failed` on the next boot — cheap, failure-tolerant, same
     // per-tenant iteration shape as the reminder job above.
@@ -70,6 +75,7 @@ const PORT: number = parseInt(envPort);
 
     stopReminderScheduler();
     stopNodeFilesWorker();
+    stopUsageArchiveScheduler();
 
     const force = setTimeout(() => {
       console.error("Shutdown drain timed out, forcing exit");

@@ -110,6 +110,7 @@ export const TENANT_SCOPE: Readonly<Record<string, TenantScopeEntry>> = {
   nf_workflows: { kind: "direct", column: "companyId" },
   order_data: { kind: "direct", column: "companyId" },
   pallet_types: { kind: "direct", column: "companyId" },
+  usage_sessions: { kind: "direct", column: "companyId" },
   palletizations: { kind: "direct", column: "companyId" },
   paper_classes: { kind: "direct", column: "companyId" },
   paper_sheets: { kind: "direct", column: "companyId" },

@@ -96,6 +96,7 @@ export const ROUTE_PLANE: Record<string, "central" | "tenant" | "mixed"> = {
   "sheet-stock": "tenant",
   "strapping-type": "tenant",
   supplier: "tenant",
+  telemetry: "tenant",
   "supplier-purchase-orders": "tenant",
   tooling: "tenant",
   "tooling-stock": "tenant",

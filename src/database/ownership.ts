@@ -56,6 +56,9 @@ export const DOMAIN_OWNER: Record<string, DbKey> = {
   countdown_reminder_runs: "tenant",
   countdown_reminder_digests: "tenant",
 
+  // ── tenant: usage telemetry (1) ───────────────────────────────────────────
+  usage_sessions: "tenant",
+
   // ── tenant: node-files (6) — extraction (Phase 1) + the engine (Phase 2) ──
   nf_workflows: "tenant",
   nf_documents: "tenant",
@@ -202,6 +205,7 @@ export const TABLE_MODULE: Record<string, "core" | "countdown" | "node-files"> =
     models: "core",
     order_data: "core",
     pallet_types: "core",
+    usage_sessions: "core",
     palletizations: "core",
     paper_class_papers: "core",
     paper_classes: "core",

@@ -216,6 +216,7 @@ describe("AC-56 — the registry is the only door", () => {
     // extraction provider / executor) per tenant, per tick.
     "services/countdown/countdown-reminders.service.ts",
     "services/node-files/node-files-worker.ts",
+    "services/usage-archive.service.ts",
     // db-per-company T11: `tenant:move` (C2) is the same shape — a one-off
     // process that opens the connection lifecycle itself, streaming rows
     // between two physical databases neither of which is "the" registry
@@ -255,7 +256,7 @@ describe("AC-56 — the registry is the only door", () => {
 
   it("counts the two blocks, so a permanent exemption cannot hide among the temporary ones", () => {
     expect(MOVES_TO_CORE_CLIENT_IN_T2B).toHaveLength(3);
-    expect(PERMANENT_NON_DAO_HOLDERS).toHaveLength(22);
+    expect(PERMANENT_NON_DAO_HOLDERS).toHaveLength(23);
     // No file may sit in both blocks.
     expect(new Set(NON_DAO_CONNECTION_HOLDERS).size).toBe(
       NON_DAO_CONNECTION_HOLDERS.length,
