@@ -48,12 +48,12 @@ const describeIfLocalDb = isLocalDb ? describe : describe.skip;
  * tables (all `tenant`, all audited, none excluded).
  */
 const AUDITED_COUNTS: Record<DbKey, number> = {
-  tenant: 74,
+  tenant: 77,
   core: 13,
 };
 /** `files` is attached under core + tenant: 77 calls, 76 tables. */
-const ATTACH_CALLS = 87;
-const AUDITED_TABLES = 86;
+const ATTACH_CALLS = 90;
+const AUDITED_TABLES = 89;
 
 /**
  * R-1, corrected post-T2 router sweep (2026-09-14): only entities no company

@@ -36,6 +36,14 @@ export class QuotationsRouter {
       apiRateLimiter,
       c.create.bind(c),
     );
+    // Registered BEFORE `/:uuid`: "costing-preview" would otherwise 404 under validateUUID.
+    this.router.post(
+      "/costing-preview",
+      authenticate,
+      requirePermission(EDIT),
+      apiRateLimiter,
+      c.costingPreview.bind(c),
+    );
     this.router.get(
       "/:uuid",
       authenticate,
@@ -68,6 +76,15 @@ export class QuotationsRouter {
       validateUUID(),
       apiRateLimiter,
       c.generateOrder.bind(c),
+    );
+    this.router.post(
+      "/:uuid/product",
+      authenticate,
+      requirePermission(EDIT),
+      requirePermission("orders.edit"),
+      validateUUID(),
+      apiRateLimiter,
+      c.createProduct.bind(c),
     );
     this.router.delete(
       "/:uuid",

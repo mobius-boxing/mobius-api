@@ -112,6 +112,10 @@ const stageColumns = (target: DesiredStage): Record<string, unknown> => ({
   isCorrugation: orNull(target.stage.isCorrugation),
   setupTimeMinutes: toNumber(target.stage.setupTimeMinutes, 0),
   machineTypeId: toNumber(target.stage.machineTypeId, null),
+  // Absent keeps the stored value: clients that predate `bocas` must not erase it.
+  ...(target.stage.bocas !== undefined
+    ? { bocas: toNumber(target.stage.bocas, null) }
+    : {}),
 });
 
 const storedStageColumns = (row: any): Record<string, unknown> => ({
@@ -120,6 +124,7 @@ const storedStageColumns = (row: any): Record<string, unknown> => ({
   isCorrugation: orNull(row.isCorrugation),
   setupTimeMinutes: toNumber(row.setupTimeMinutes, 0),
   machineTypeId: toNumber(row.machineTypeId, null),
+  bocas: toNumber(row.bocas, null),
 });
 
 const machineKey = (stageId: number, machineId: unknown): string =>
@@ -493,6 +498,7 @@ export class ProductionRouteDAO {
           description: stage.description ?? null,
           isCorrugation: stage.isCorrugation ?? false,
           setupTimeMinutes: stage.setupTimeMinutes ?? 0,
+          bocas: stage.bocas ?? null,
           machineTypeId: stage.machineTypeId ?? null,
         })
         .returning("id");
@@ -611,6 +617,7 @@ export class ProductionRouteDAO {
       description: stage.description,
       isCorrugation: stage.isCorrugation,
       setupTimeMinutes: parseFloat(stage.setupTimeMinutes) || 0,
+      bocas: stage.bocas ?? null,
       machineTypeId: stage.machineTypeId,
       machineType: stage.machineType
         ? {
@@ -729,6 +736,7 @@ export class ProductionRouteDAO {
       description: stage.description,
       isCorrugation: stage.isCorrugation,
       setupTimeMinutes: parseFloat(stage.setupTimeMinutes) || 0,
+      bocas: stage.bocas ?? null,
       machineTypeId: stage.machineTypeId,
       machines: machines
         .filter((m: any) => m.stageId === stage.id)

@@ -1,0 +1,5641 @@
+[
+ {
+  "quote": 10932,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-15",
+  "sheetLengthMm": 1580.0,
+  "sheetWidthMm": 515.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 86,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 696.6,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 1300.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 924.0939999999999,
+   "finalPrice": 972.7305263157896
+  },
+  "port": {
+   "unitCost": 924.094,
+   "finalPrice": 972.731,
+   "lines": {
+    "Cartón corrugado": 566.823,
+    "Posturas en máquinas": 23.077,
+    "Máquinas por cantidad (m2)": 187.151,
+    "Impresión": 16.274,
+    "Flete": 130.769
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10933,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-15",
+  "sheetLengthMm": 1730.0,
+  "sheetWidthMm": 875.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 86,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 696.6,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 700.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1718.629,
+   "finalPrice": 1809.083157894737
+  },
+  "port": {
+   "unitCost": 1718.629,
+   "finalPrice": 1809.083,
+   "lines": {
+    "Cartón corrugado": 1054.478,
+    "Posturas en máquinas": 42.857,
+    "Máquinas por cantidad (m2)": 348.162,
+    "Impresión": 30.275,
+    "Flete": 242.857
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10934,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-15",
+  "sheetLengthMm": 1970.0,
+  "sheetWidthMm": 570.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 84,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 583.08,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 900.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1135.23,
+   "finalPrice": 1194.978947368421
+  },
+  "port": {
+   "unitCost": 1135.23,
+   "finalPrice": 1194.979,
+   "lines": {
+    "Cartón corrugado": 654.741,
+    "Posturas en máquinas": 33.333,
+    "Máquinas por cantidad (m2)": 258.267,
+    "Flete": 188.889
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10935,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-15",
+  "sheetLengthMm": 1960.0,
+  "sheetWidthMm": 620.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 86,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 696.6,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 900.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1372.53,
+   "finalPrice": 1444.768421052632
+  },
+  "port": {
+   "unitCost": 1372.53,
+   "finalPrice": 1444.768,
+   "lines": {
+    "Cartón corrugado": 846.508,
+    "Posturas en máquinas": 33.333,
+    "Máquinas por cantidad (m2)": 279.496,
+    "Impresión": 24.304,
+    "Flete": 188.889
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10936,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-15",
+  "sheetLengthMm": 1190.0,
+  "sheetWidthMm": 520.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 86,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 696.6,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 1700.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 703.403,
+   "finalPrice": 740.4242105263158
+  },
+  "port": {
+   "unitCost": 703.403,
+   "finalPrice": 740.424,
+   "lines": {
+    "Cartón corrugado": 431.056,
+    "Posturas en máquinas": 17.647,
+    "Máquinas por cantidad (m2)": 142.324,
+    "Impresión": 12.376,
+    "Flete": 100.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10937,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-15",
+  "sheetLengthMm": 1410.0,
+  "sheetWidthMm": 590.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 86,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 696.6,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 1300.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 941.323,
+   "finalPrice": 990.8663157894737
+  },
+  "port": {
+   "unitCost": 941.323,
+   "finalPrice": 990.866,
+   "lines": {
+    "Cartón corrugado": 579.502,
+    "Posturas en máquinas": 23.077,
+    "Máquinas por cantidad (m2)": 191.337,
+    "Impresión": 16.638,
+    "Flete": 130.769
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10938,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-15",
+  "sheetLengthMm": 1200.0,
+  "sheetWidthMm": 480.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 86,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 696.6,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 1800.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 656.353,
+   "finalPrice": 690.8978947368421
+  },
+  "port": {
+   "unitCost": 656.353,
+   "finalPrice": 690.898,
+   "lines": {
+    "Cartón corrugado": 401.242,
+    "Posturas en máquinas": 16.667,
+    "Máquinas por cantidad (m2)": 132.48,
+    "Impresión": 11.52,
+    "Flete": 94.444
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10939,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-15",
+  "sheetLengthMm": 1354.0,
+  "sheetWidthMm": 591.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 86,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 696.6,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 1300.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 911.328,
+   "finalPrice": 959.2926315789473
+  },
+  "port": {
+   "unitCost": 911.328,
+   "finalPrice": 959.293,
+   "lines": {
+    "Cartón corrugado": 557.429,
+    "Posturas en máquinas": 23.077,
+    "Máquinas por cantidad (m2)": 184.049,
+    "Impresión": 16.004,
+    "Flete": 130.769
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10940,
+  "proposal": "Propuesta 2",
+  "date": "2026-10-15",
+  "sheetLengthMm": 1680.0,
+  "sheetWidthMm": 525.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 88,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 803.93,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 2000.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 2,
+    "zoneTruckPrice": 150000.0
+   }
+  ],
+  "utilityPct": 30.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1019.566,
+   "finalPrice": 1395.195789473684
+  },
+  "port": {
+   "unitCost": 1019.566,
+   "finalPrice": 1395.196,
+   "lines": {
+    "Cartón corrugado": 709.066,
+    "Posturas en máquinas": 15.0,
+    "Máquinas por cantidad (m2)": 202.86,
+    "Impresión": 17.64,
+    "Flete": 75.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10941,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-16",
+  "sheetLengthMm": 850.0,
+  "sheetWidthMm": 1300.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 13,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 536.64,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 2,
+    "tariff": {
+     "PrecioPorPedido": 10000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 250.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 1500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 6,
+    "zoneTruckPrice": 190000.0
+   }
+  ],
+  "utilityPct": 40.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 869.971,
+   "finalPrice": 1217.959
+  },
+  "port": {
+   "unitCost": 869.971,
+   "finalPrice": 1217.959,
+   "lines": {
+    "Cartón corrugado": 592.987,
+    "Posturas en máquinas": 6.667,
+    "Máquinas por cantidad (m2)": 143.65,
+    "Flete": 126.667
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10942,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-16",
+  "sheetLengthMm": 500.0,
+  "sheetWidthMm": 350.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 14,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 837.98,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 2,
+    "tariff": {
+     "PrecioPorPedido": 10000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 250.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 1000.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 6,
+    "zoneTruckPrice": 190000.0
+   }
+  ],
+  "utilityPct": 45.0,
+  "discountPct": 0,
+  "surchargePct": 10.0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 390.396,
+   "finalPrice": 622.681
+  },
+  "port": {
+   "unitCost": 390.397,
+   "finalPrice": 622.681,
+   "lines": {
+    "Cartón corrugado": 146.647,
+    "Posturas en máquinas": 10.0,
+    "Máquinas por cantidad (m2)": 43.75,
+    "Flete": 190.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10943,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-16",
+  "sheetLengthMm": 500.0,
+  "sheetWidthMm": 350.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 14,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 837.98,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 2,
+    "tariff": {
+     "PrecioPorPedido": 10000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 250.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 1000.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 6,
+    "zoneTruckPrice": 190000.0
+   }
+  ],
+  "utilityPct": 55.0,
+  "discountPct": 0,
+  "surchargePct": 10.0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 390.396,
+   "finalPrice": 665.625
+  },
+  "port": {
+   "unitCost": 390.397,
+   "finalPrice": 665.625,
+   "lines": {
+    "Cartón corrugado": 146.647,
+    "Posturas en máquinas": 10.0,
+    "Máquinas por cantidad (m2)": 43.75,
+    "Flete": 190.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10944,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-16",
+  "sheetLengthMm": 2040.0,
+  "sheetWidthMm": 800.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 112,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 1014.0,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 2000.0,
+    "freightType": 1,
+    "truckType": 1,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 1,
+    "zoneTruckPrice": 200000.0
+   }
+  ],
+  "utilityPct": 10.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 2037.496,
+   "finalPrice": 2241.246
+  },
+  "port": {
+   "unitCost": 2079.928,
+   "finalPrice": 2241.246,
+   "lines": {
+    "Cartón corrugado": 1654.848,
+    "Posturas en máquinas": 15.0,
+    "Máquinas por cantidad (m2)": 310.08,
+    "Flete": 100.0
+   },
+   "costMatches": false
+  }
+ },
+ {
+  "quote": 10945,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-19",
+  "sheetLengthMm": 2260.0,
+  "sheetWidthMm": 1057.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 84,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 583.08,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 7,
+    "tariff": {
+     "PrecioPorPedido": 0.0,
+     "Cantidad1": 1.0,
+     "Precio1": 300.0,
+     "Cantidad2": 999.0,
+     "Precio2": 250.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 200.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 400.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": null,
+    "zoneTruckPrice": null
+   }
+  ],
+  "utilityPct": 23.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 2624.783,
+   "finalPrice": 3228.483
+  },
+  "port": {
+   "unitCost": 2624.783,
+   "finalPrice": 3228.483,
+   "lines": {
+    "Cartón corrugado": 1392.873,
+    "Posturas en máquinas": 37.5,
+    "Máquinas por cantidad (m2)": 1194.41
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10946,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-19",
+  "sheetLengthMm": 1420.0,
+  "sheetWidthMm": 420.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 84,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 583.08,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 1700.0,
+    "freightType": 0,
+    "truckType": null,
+    "truckSharePct": 0.0,
+    "zoneLegacyId": null,
+    "zoneTruckPrice": null
+   }
+  ],
+  "utilityPct": 40.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 502.568,
+   "finalPrice": 703.595
+  },
+  "port": {
+   "unitCost": 502.568,
+   "finalPrice": 703.595,
+   "lines": {
+    "Cartón corrugado": 347.749,
+    "Posturas en máquinas": 17.647,
+    "Máquinas por cantidad (m2)": 137.172
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10947,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-19",
+  "sheetLengthMm": 990.0,
+  "sheetWidthMm": 415.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 84,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 583.08,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 2500.0,
+    "freightType": 0,
+    "truckType": null,
+    "truckSharePct": null,
+    "zoneLegacyId": null,
+    "zoneTruckPrice": null
+   }
+  ],
+  "utilityPct": 40.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 354.271,
+   "finalPrice": 495.979
+  },
+  "port": {
+   "unitCost": 354.27,
+   "finalPrice": 495.979,
+   "lines": {
+    "Cartón corrugado": 239.558,
+    "Posturas en máquinas": 12.0,
+    "Máquinas por cantidad (m2)": 94.495,
+    "Impresión": 8.217
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10948,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-19",
+  "sheetLengthMm": 1420.0,
+  "sheetWidthMm": 420.0,
+  "wastePct": 30.0,
+  "boardGradeLegacyId": 84,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 583.08,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 0,
+    "truckType": null,
+    "truckSharePct": 0.0,
+    "zoneLegacyId": null,
+    "zoneTruckPrice": null
+   }
+  ],
+  "utilityPct": 40.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 880.544,
+   "finalPrice": 1232.762
+  },
+  "port": {
+   "unitCost": 880.544,
+   "finalPrice": 1232.762,
+   "lines": {
+    "Cartón corrugado": 496.784,
+    "Posturas en máquinas": 60.0,
+    "Máquinas por cantidad (m2)": 323.76
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10949,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-20",
+  "sheetLengthMm": 2040.0,
+  "sheetWidthMm": 800.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 88,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 803.93,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 4000.0,
+    "freightType": 1,
+    "truckType": 1,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 2,
+    "zoneTruckPrice": 240000.0
+   }
+  ],
+  "utilityPct": 19.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1722.234,
+   "finalPrice": 2157.324210526316
+  },
+  "port": {
+   "unitCost": 1722.234,
+   "finalPrice": 2157.324,
+   "lines": {
+    "Cartón corrugado": 1312.014,
+    "Posturas en máquinas": 7.5,
+    "Máquinas por cantidad (m2)": 310.08,
+    "Impresión": 32.64,
+    "Flete": 60.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10950,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-20",
+  "sheetLengthMm": 740.0,
+  "sheetWidthMm": 214.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 84,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 583.08,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 22,
+    "tariff": {
+     "PrecioPorPedido": 5000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 150.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 1000.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 2,
+    "zoneTruckPrice": 150000.0
+   }
+  ],
+  "utilityPct": 0,
+  "discountPct": 2.5,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 102.59,
+  "expected": {
+   "unitCost": 325.681,
+   "finalPrice": 334.13
+  },
+  "port": {
+   "unitCost": 325.681,
+   "finalPrice": 342.908,
+   "lines": {
+    "Cartón corrugado": 92.337,
+    "Posturas en máquinas": 20.0,
+    "Máquinas por cantidad (m2)": 60.177,
+    "Impresión": 3.167,
+    "Flete": 150.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10951,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-20",
+  "sheetLengthMm": 1570.0,
+  "sheetWidthMm": 580.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 84,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 583.08,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 16,
+    "tariff": null
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 2000.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 200.0,
+    "zoneLegacyId": 2,
+    "zoneTruckPrice": 150000.0
+   }
+  ],
+  "utilityPct": 50.5,
+  "discountPct": 0,
+  "surchargePct": 15.0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 849.165,
+   "finalPrice": 1547.044210526316
+  },
+  "port": {
+   "unitCost": 699.165,
+   "finalPrice": 1547.044,
+   "lines": {
+    "Cartón corrugado": 530.953,
+    "Impresión": 18.212,
+    "Flete": 150.0
+   },
+   "costMatches": false
+  }
+ },
+ {
+  "quote": 10952,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-21",
+  "sheetLengthMm": 2040.0,
+  "sheetWidthMm": 850.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 102,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 1808.25,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 600.0,
+    "freightType": 1,
+    "truckType": 1,
+    "truckSharePct": 50.0,
+    "zoneLegacyId": 2,
+    "zoneTruckPrice": 240000.0
+   }
+  ],
+  "utilityPct": 30.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 3698.406,
+   "finalPrice": 4807.928
+  },
+  "port": {
+   "unitCost": 3819.005,
+   "finalPrice": 4807.928,
+   "lines": {
+    "Cartón corrugado": 3135.505,
+    "Posturas en máquinas": 50.0,
+    "Máquinas por cantidad (m2)": 398.82,
+    "Impresión": 34.68,
+    "Flete": 200.0
+   },
+   "costMatches": false
+  }
+ },
+ {
+  "quote": 10953,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-21",
+  "sheetLengthMm": 1640.0,
+  "sheetWidthMm": 700.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 34,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 1808.25,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 800.0,
+    "freightType": 1,
+    "truckType": 1,
+    "truckSharePct": 50.0,
+    "zoneLegacyId": 2,
+    "zoneTruckPrice": 240000.0
+   }
+  ],
+  "utilityPct": 30.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 2642.728,
+   "finalPrice": 3435.546
+  },
+  "port": {
+   "unitCost": 2722.571,
+   "finalPrice": 3435.546,
+   "lines": {
+    "Cartón corrugado": 2075.871,
+    "Posturas en máquinas": 37.5,
+    "Máquinas por cantidad (m2)": 436.24,
+    "Impresión": 22.96,
+    "Flete": 150.0
+   },
+   "costMatches": false
+  }
+ },
+ {
+  "quote": 10954,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-21",
+  "sheetLengthMm": 1060.0,
+  "sheetWidthMm": 411.0,
+  "wastePct": 35.0,
+  "boardGradeLegacyId": 88,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 803.93,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 22,
+    "tariff": {
+     "PrecioPorPedido": 5000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 150.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 200.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 50.0,
+    "zoneLegacyId": 2,
+    "zoneTruckPrice": 150000.0
+   }
+  ],
+  "utilityPct": 45.0,
+  "discountPct": 0,
+  "surchargePct": 10.0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1281.93,
+   "finalPrice": 2044.678
+  },
+  "port": {
+   "unitCost": 1281.93,
+   "finalPrice": 2044.679,
+   "lines": {
+    "Cartón corrugado": 538.831,
+    "Posturas en máquinas": 100.0,
+    "Máquinas por cantidad (m2)": 254.694,
+    "Impresión": 13.405,
+    "Flete": 375.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10955,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-21",
+  "sheetLengthMm": 2040.0,
+  "sheetWidthMm": 675.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 84,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 583.08,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 2000.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 0.0,
+    "zoneLegacyId": 2,
+    "zoneTruckPrice": 150000.0
+   }
+  ],
+  "utilityPct": 10.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1084.318,
+   "finalPrice": 1255.526315789474
+  },
+  "port": {
+   "unitCost": 1107.071,
+   "finalPrice": 1255.526,
+   "lines": {
+    "Cartón corrugado": 802.901,
+    "Posturas en máquinas": 15.0,
+    "Máquinas por cantidad (m2)": 261.63,
+    "Impresión": 27.54
+   },
+   "costMatches": false
+  }
+ },
+ {
+  "quote": 10956,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-21",
+  "sheetLengthMm": 4200.0,
+  "sheetWidthMm": 115.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 92,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 555.22,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 16,
+    "tariff": null
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 2000.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 0.0,
+    "zoneLegacyId": 2,
+    "zoneTruckPrice": 150000.0
+   }
+  ],
+  "utilityPct": 73.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 134.72,
+  "expected": {
+   "unitCost": 268.171,
+   "finalPrice": 625.0
+  },
+  "port": {
+   "unitCost": 268.171,
+   "finalPrice": 657.911,
+   "lines": {
+    "Cartón corrugado": 268.171
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10957,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-21",
+  "sheetLengthMm": 1320.0,
+  "sheetWidthMm": 544.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 111,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 1790.34,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 1400.0,
+    "freightType": 0,
+    "truckType": null,
+    "truckSharePct": null,
+    "zoneLegacyId": null,
+    "zoneTruckPrice": null
+   }
+  ],
+  "utilityPct": 30.0,
+  "discountPct": 0,
+  "surchargePct": 16.0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1486.556,
+   "finalPrice": 2241.727
+  },
+  "port": {
+   "unitCost": 1486.556,
+   "finalPrice": 2241.727,
+   "lines": {
+    "Cartón corrugado": 1285.607,
+    "Posturas en máquinas": 21.429,
+    "Máquinas por cantidad (m2)": 165.158,
+    "Impresión": 14.362
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10958,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-21",
+  "sheetLengthMm": 2040.0,
+  "sheetWidthMm": 800.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 115,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 564.0,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 2000.0,
+    "freightType": 1,
+    "truckType": 1,
+    "truckSharePct": 0.0,
+    "zoneLegacyId": 5,
+    "zoneTruckPrice": 330000.0
+   }
+  ],
+  "utilityPct": 13.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1276.667,
+   "finalPrice": 1442.634
+  },
+  "port": {
+   "unitCost": 1245.528,
+   "finalPrice": 1442.634,
+   "lines": {
+    "Cartón corrugado": 920.448,
+    "Posturas en máquinas": 15.0,
+    "Máquinas por cantidad (m2)": 310.08
+   },
+   "costMatches": false
+  }
+ },
+ {
+  "quote": 10959,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-21",
+  "sheetLengthMm": 2050.0,
+  "sheetWidthMm": 938.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 86,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 696.6,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 1000.0,
+    "freightType": 0,
+    "truckType": null,
+    "truckSharePct": null,
+    "zoneLegacyId": null,
+    "zoneTruckPrice": null
+   }
+  ],
+  "utilityPct": 12.6,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1850.217,
+   "finalPrice": 2083.344
+  },
+  "port": {
+   "unitCost": 1850.217,
+   "finalPrice": 2083.344,
+   "lines": {
+    "Cartón corrugado": 1339.492,
+    "Posturas en máquinas": 30.0,
+    "Máquinas por cantidad (m2)": 442.267,
+    "Impresión": 38.458
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10960,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-21",
+  "sheetLengthMm": 2050.0,
+  "sheetWidthMm": 938.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 86,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 696.6,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 1500.0,
+    "freightType": 0,
+    "truckType": null,
+    "truckSharePct": null,
+    "zoneLegacyId": null,
+    "zoneTruckPrice": null
+   }
+  ],
+  "utilityPct": 12.6,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1724.843,
+   "finalPrice": 1942.173
+  },
+  "port": {
+   "unitCost": 1724.843,
+   "finalPrice": 1942.173,
+   "lines": {
+    "Cartón corrugado": 1339.492,
+    "Posturas en máquinas": 20.0,
+    "Máquinas por cantidad (m2)": 365.351
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10961,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-21",
+  "sheetLengthMm": 2240.0,
+  "sheetWidthMm": 950.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 86,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 696.6,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 1000.0,
+    "freightType": 0,
+    "truckType": null,
+    "truckSharePct": null,
+    "zoneLegacyId": null,
+    "zoneTruckPrice": null
+   }
+  ],
+  "utilityPct": 13.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1916.685,
+   "finalPrice": 2165.854
+  },
+  "port": {
+   "unitCost": 1916.685,
+   "finalPrice": 2165.854,
+   "lines": {
+    "Cartón corrugado": 1482.365,
+    "Posturas en máquinas": 30.0,
+    "Máquinas por cantidad (m2)": 404.32
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10962,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-21",
+  "sheetLengthMm": 1240.0,
+  "sheetWidthMm": 444.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 104,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 840.05,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 4000.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 5,
+    "zoneTruckPrice": 260000.0
+   }
+  ],
+  "utilityPct": 20.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 639.604,
+   "finalPrice": 807.921052631579
+  },
+  "port": {
+   "unitCost": 639.604,
+   "finalPrice": 807.921,
+   "lines": {
+    "Cartón corrugado": 462.498,
+    "Posturas en máquinas": 7.5,
+    "Máquinas por cantidad (m2)": 104.606,
+    "Flete": 65.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10963,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-21",
+  "sheetLengthMm": 1930.0,
+  "sheetWidthMm": 520.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 104,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 840.05,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 4000.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 5,
+    "zoneTruckPrice": 260000.0
+   }
+  ],
+  "utilityPct": 20.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1106.258,
+   "finalPrice": 1397.378947368421
+  },
+  "port": {
+   "unitCost": 1106.258,
+   "finalPrice": 1397.379,
+   "lines": {
+    "Cartón corrugado": 843.074,
+    "Posturas en máquinas": 7.5,
+    "Máquinas por cantidad (m2)": 190.684,
+    "Flete": 65.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10964,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-21",
+  "sheetLengthMm": 2120.0,
+  "sheetWidthMm": 554.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 104,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 840.05,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 4000.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 5,
+    "zoneTruckPrice": 260000.0
+   }
+  ],
+  "utilityPct": 20.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1282.273,
+   "finalPrice": 1619.713684210527
+  },
+  "port": {
+   "unitCost": 1282.273,
+   "finalPrice": 1619.714,
+   "lines": {
+    "Cartón corrugado": 986.622,
+    "Posturas en máquinas": 7.5,
+    "Máquinas por cantidad (m2)": 223.151,
+    "Flete": 65.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10965,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-21",
+  "sheetLengthMm": 450.0,
+  "sheetWidthMm": 450.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 13,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 536.64,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 2500.0,
+    "freightType": 0,
+    "truckType": null,
+    "truckSharePct": null,
+    "zoneLegacyId": null,
+    "zoneTruckPrice": null
+   }
+  ],
+  "utilityPct": 80.0,
+  "discountPct": 0,
+  "surchargePct": 39.0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 159.22,
+   "finalPrice": 398.368
+  },
+  "port": {
+   "unitCost": 159.22,
+   "finalPrice": 398.368,
+   "lines": {
+    "Cartón corrugado": 108.67,
+    "Posturas en máquinas": 6.0,
+    "Máquinas por cantidad (m2)": 40.5,
+    "Impresión": 4.05
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10966,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-21",
+  "sheetLengthMm": 1080.0,
+  "sheetWidthMm": 540.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 113,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 1226.0,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 22,
+    "tariff": {
+     "PrecioPorPedido": 5000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 150.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   },
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   },
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 4500.0,
+    "freightType": 1,
+    "truckType": 1,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 1,
+    "zoneTruckPrice": 200000.0
+   }
+  ],
+  "utilityPct": 55.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 888.6959999999999,
+   "finalPrice": 1377.479
+  },
+  "port": {
+   "unitCost": 909.691,
+   "finalPrice": 1377.479,
+   "lines": {
+    "Cartón corrugado": 715.003,
+    "Posturas en máquinas": 4.444,
+    "Máquinas por cantidad (m2)": 110.808,
+    "Impresión": 34.992,
+    "Flete": 44.444
+   },
+   "costMatches": false
+  }
+ },
+ {
+  "quote": 10967,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-21",
+  "sheetLengthMm": 1080.0,
+  "sheetWidthMm": 540.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 111,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 1790.34,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 22,
+    "tariff": {
+     "PrecioPorPedido": 5000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 150.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   },
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   },
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 4500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 1,
+    "zoneTruckPrice": 130000.0
+   }
+  ],
+  "utilityPct": 40.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1183.1,
+   "finalPrice": 1656.34
+  },
+  "port": {
+   "unitCost": 1223.259,
+   "finalPrice": 1656.34,
+   "lines": {
+    "Cartón corrugado": 1044.126,
+    "Posturas en máquinas": 4.444,
+    "Máquinas por cantidad (m2)": 110.808,
+    "Impresión": 34.992,
+    "Flete": 28.889
+   },
+   "costMatches": false
+  }
+ },
+ {
+  "quote": 10969,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-22",
+  "sheetLengthMm": 1700.0,
+  "sheetWidthMm": 435.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 104,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 840.05,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 1500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 6,
+    "zoneTruckPrice": 190000.0
+   }
+  ],
+  "utilityPct": 30.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 952.759,
+   "finalPrice": 1238.587
+  },
+  "port": {
+   "unitCost": 952.759,
+   "finalPrice": 1238.587,
+   "lines": {
+    "Cartón corrugado": 621.217,
+    "Posturas en máquinas": 20.0,
+    "Máquinas por cantidad (m2)": 170.085,
+    "Impresión": 14.79,
+    "Flete": 126.667
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10970,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-23",
+  "sheetLengthMm": 1060.0,
+  "sheetWidthMm": 350.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 84,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 583.08,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 22,
+    "tariff": {
+     "PrecioPorPedido": 5000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 150.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 2700.0,
+    "freightType": 1,
+    "truckType": null,
+    "truckSharePct": null,
+    "zoneLegacyId": null,
+    "zoneTruckPrice": null
+   }
+  ],
+  "utilityPct": 37.5,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 323.9,
+   "finalPrice": 445.363
+  },
+  "port": {
+   "unitCost": 323.9,
+   "finalPrice": 445.363,
+   "lines": {
+    "Cartón corrugado": 216.323,
+    "Posturas en máquinas": 7.407,
+    "Máquinas por cantidad (m2)": 92.75,
+    "Impresión": 7.42
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10972,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-27",
+  "sheetLengthMm": 1246.0,
+  "sheetWidthMm": 1080.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 88,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 803.93,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 5,
+    "tariff": {
+     "PrecioPorPedido": 8000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": null,
+     "Precio2": null,
+     "Cantidad3": null,
+     "Precio3": null
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 50.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 25.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1836.105,
+   "finalPrice": 2295.131
+  },
+  "port": {
+   "unitCost": 1836.105,
+   "finalPrice": 2295.131,
+   "lines": {
+    "Cartón corrugado": 1081.833,
+    "Posturas en máquinas": 46.0,
+    "Máquinas por cantidad (m2)": 538.272,
+    "Flete": 170.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10973,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-27",
+  "sheetLengthMm": 1085.0,
+  "sheetWidthMm": 1263.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 88,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 803.93,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 5,
+    "tariff": {
+     "PrecioPorPedido": 8000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": null,
+     "Precio2": null,
+     "Cantidad3": null,
+     "Precio3": null
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 50.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 25.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1865.811,
+   "finalPrice": 2332.264
+  },
+  "port": {
+   "unitCost": 1865.811,
+   "finalPrice": 2332.264,
+   "lines": {
+    "Cartón corrugado": 1101.669,
+    "Posturas en máquinas": 46.0,
+    "Máquinas por cantidad (m2)": 548.142,
+    "Flete": 170.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10974,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-27",
+  "sheetLengthMm": 1346.0,
+  "sheetWidthMm": 1180.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 88,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 803.93,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 5,
+    "tariff": {
+     "PrecioPorPedido": 8000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": null,
+     "Precio2": null,
+     "Cantidad3": null,
+     "Precio3": null
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 50.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 25.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 2128.178,
+   "finalPrice": 2660.222
+  },
+  "port": {
+   "unitCost": 2128.178,
+   "finalPrice": 2660.222,
+   "lines": {
+    "Cartón corrugado": 1276.866,
+    "Posturas en máquinas": 46.0,
+    "Máquinas por cantidad (m2)": 635.312,
+    "Flete": 170.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10975,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-27",
+  "sheetLengthMm": 1185.0,
+  "sheetWidthMm": 1363.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 88,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 803.93,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 5,
+    "tariff": {
+     "PrecioPorPedido": 8000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": null,
+     "Precio2": null,
+     "Cantidad3": null,
+     "Precio3": null
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 50.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 25.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 2160.534,
+   "finalPrice": 2700.668
+  },
+  "port": {
+   "unitCost": 2160.534,
+   "finalPrice": 2700.668,
+   "lines": {
+    "Cartón corrugado": 1298.472,
+    "Posturas en máquinas": 46.0,
+    "Máquinas por cantidad (m2)": 646.062,
+    "Flete": 170.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10976,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-27",
+  "sheetLengthMm": 1546.0,
+  "sheetWidthMm": 1380.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 88,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 803.93,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 5,
+    "tariff": {
+     "PrecioPorPedido": 8000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": null,
+     "Precio2": null,
+     "Cantidad3": null,
+     "Precio3": null
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 50.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 25.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 2635.217,
+   "finalPrice": 3294.021
+  },
+  "port": {
+   "unitCost": 2635.217,
+   "finalPrice": 3294.021,
+   "lines": {
+    "Cartón corrugado": 1715.169,
+    "Posturas en máquinas": 46.0,
+    "Máquinas por cantidad (m2)": 704.048,
+    "Flete": 170.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10977,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-27",
+  "sheetLengthMm": 1385.0,
+  "sheetWidthMm": 1563.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 88,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 803.93,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 5,
+    "tariff": {
+     "PrecioPorPedido": 8000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": null,
+     "Precio2": null,
+     "Cantidad3": null,
+     "Precio3": null
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 50.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 25.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 2670.68,
+   "finalPrice": 3338.35
+  },
+  "port": {
+   "unitCost": 2670.68,
+   "finalPrice": 3338.35,
+   "lines": {
+    "Cartón corrugado": 1740.311,
+    "Posturas en máquinas": 46.0,
+    "Máquinas por cantidad (m2)": 714.369,
+    "Flete": 170.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10978,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-27",
+  "sheetLengthMm": 1346.0,
+  "sheetWidthMm": 780.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 88,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 803.93,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 5,
+    "tariff": {
+     "PrecioPorPedido": 8000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": null,
+     "Precio2": null,
+     "Cantidad3": null,
+     "Precio3": null
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 50.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 25.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1479.982,
+   "finalPrice": 1849.978
+  },
+  "port": {
+   "unitCost": 1479.982,
+   "finalPrice": 1849.978,
+   "lines": {
+    "Cartón corrugado": 844.03,
+    "Posturas en máquinas": 46.0,
+    "Máquinas por cantidad (m2)": 419.952,
+    "Flete": 170.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10979,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-27",
+  "sheetLengthMm": 1185.0,
+  "sheetWidthMm": 963.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 88,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 803.93,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 5,
+    "tariff": {
+     "PrecioPorPedido": 8000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": null,
+     "Precio2": null,
+     "Cantidad3": null,
+     "Precio3": null
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 50.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 25.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1589.871,
+   "finalPrice": 1987.339
+  },
+  "port": {
+   "unitCost": 1589.871,
+   "finalPrice": 1987.339,
+   "lines": {
+    "Cartón corrugado": 917.409,
+    "Posturas en máquinas": 46.0,
+    "Máquinas por cantidad (m2)": 456.462,
+    "Flete": 170.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10980,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-27",
+  "sheetLengthMm": 1546.0,
+  "sheetWidthMm": 880.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 88,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 803.93,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 5,
+    "tariff": {
+     "PrecioPorPedido": 8000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": null,
+     "Precio2": null,
+     "Cantidad3": null,
+     "Precio3": null
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 50.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 25.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1853.923,
+   "finalPrice": 2317.404
+  },
+  "port": {
+   "unitCost": 1853.923,
+   "finalPrice": 2317.404,
+   "lines": {
+    "Cartón corrugado": 1093.731,
+    "Posturas en máquinas": 46.0,
+    "Máquinas por cantidad (m2)": 544.192,
+    "Flete": 170.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10981,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-27",
+  "sheetLengthMm": 1385.0,
+  "sheetWidthMm": 1063.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 88,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 803.93,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 5,
+    "tariff": {
+     "PrecioPorPedido": 8000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": null,
+     "Precio2": null,
+     "Cantidad3": null,
+     "Precio3": null
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 50.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 25.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 1988.492,
+   "finalPrice": 2485.615
+  },
+  "port": {
+   "unitCost": 1988.492,
+   "finalPrice": 2485.615,
+   "lines": {
+    "Cartón corrugado": 1183.59,
+    "Posturas en máquinas": 46.0,
+    "Máquinas por cantidad (m2)": 588.902,
+    "Flete": 170.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10982,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-27",
+  "sheetLengthMm": 1746.0,
+  "sheetWidthMm": 980.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 88,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 803.93,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 5,
+    "tariff": {
+     "PrecioPorPedido": 8000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": null,
+     "Precio2": null,
+     "Cantidad3": null,
+     "Precio3": null
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 50.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 25.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 2276.021,
+   "finalPrice": 2845.026
+  },
+  "port": {
+   "unitCost": 2276.021,
+   "finalPrice": 2845.026,
+   "lines": {
+    "Cartón corrugado": 1375.589,
+    "Posturas en máquinas": 46.0,
+    "Máquinas por cantidad (m2)": 684.432,
+    "Flete": 170.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10983,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-27",
+  "sheetLengthMm": 1585.0,
+  "sheetWidthMm": 1163.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 88,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 803.93,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 5,
+    "tariff": {
+     "PrecioPorPedido": 8000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": null,
+     "Precio2": null,
+     "Cantidad3": null,
+     "Precio3": null
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 50.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 25.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 2435.27,
+   "finalPrice": 3044.088
+  },
+  "port": {
+   "unitCost": 2435.27,
+   "finalPrice": 3044.087,
+   "lines": {
+    "Cartón corrugado": 1481.928,
+    "Posturas en máquinas": 46.0,
+    "Máquinas por cantidad (m2)": 737.342,
+    "Flete": 170.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10984,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-27",
+  "sheetLengthMm": 1946.0,
+  "sheetWidthMm": 1080.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 88,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 803.93,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 5,
+    "tariff": {
+     "PrecioPorPedido": 8000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": null,
+     "Precio2": null,
+     "Cantidad3": null,
+     "Precio3": null
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 50.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 25.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 2599.158,
+   "finalPrice": 3248.948
+  },
+  "port": {
+   "unitCost": 2599.158,
+   "finalPrice": 3248.947,
+   "lines": {
+    "Cartón corrugado": 1689.604,
+    "Posturas en máquinas": 46.0,
+    "Máquinas por cantidad (m2)": 693.554,
+    "Flete": 170.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10985,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-27",
+  "sheetLengthMm": 1785.0,
+  "sheetWidthMm": 1263.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 88,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 803.93,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 5,
+    "tariff": {
+     "PrecioPorPedido": 8000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": null,
+     "Precio2": null,
+     "Cantidad3": null,
+     "Precio3": null
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 50.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 25.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 2772.394,
+   "finalPrice": 3465.492
+  },
+  "port": {
+   "unitCost": 2772.394,
+   "finalPrice": 3465.492,
+   "lines": {
+    "Cartón corrugado": 1812.424,
+    "Posturas en máquinas": 46.0,
+    "Máquinas por cantidad (m2)": 743.97,
+    "Flete": 170.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10986,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-27",
+  "sheetLengthMm": 2146.0,
+  "sheetWidthMm": 1080.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 88,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 803.93,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 5,
+    "tariff": {
+     "PrecioPorPedido": 8000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": null,
+     "Precio2": null,
+     "Cantidad3": null,
+     "Precio3": null
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 50.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 25.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 2844.086,
+   "finalPrice": 3555.108
+  },
+  "port": {
+   "unitCost": 2844.086,
+   "finalPrice": 3555.107,
+   "lines": {
+    "Cartón corrugado": 1863.252,
+    "Posturas en máquinas": 46.0,
+    "Máquinas por cantidad (m2)": 764.834,
+    "Flete": 170.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10987,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-27",
+  "sheetLengthMm": 1985.0,
+  "sheetWidthMm": 1263.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 88,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 803.93,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 5,
+    "tariff": {
+     "PrecioPorPedido": 8000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": null,
+     "Precio2": null,
+     "Cantidad3": null,
+     "Precio3": null
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 50.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 170000.0
+   }
+  ],
+  "utilityPct": 25.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 3058.825,
+   "finalPrice": 3823.531
+  },
+  "port": {
+   "unitCost": 3058.825,
+   "finalPrice": 3823.531,
+   "lines": {
+    "Cartón corrugado": 2015.497,
+    "Posturas en máquinas": 46.0,
+    "Máquinas por cantidad (m2)": 827.328,
+    "Flete": 170.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10988,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-27",
+  "sheetLengthMm": 500.0,
+  "sheetWidthMm": 280.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 84,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 583.08,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 12,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 5,
+    "tariff": {
+     "PrecioPorPedido": 8000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": null,
+     "Precio2": null,
+     "Cantidad3": null,
+     "Precio3": null
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 3000.0,
+    "freightType": 0,
+    "truckType": null,
+    "truckSharePct": null,
+    "zoneLegacyId": null,
+    "zoneTruckPrice": null
+   }
+  ],
+  "utilityPct": 150.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 112.298,
+   "finalPrice": 295.521052631579
+  },
+  "port": {
+   "unitCost": 112.298,
+   "finalPrice": 295.521,
+   "lines": {
+    "Cartón corrugado": 81.631,
+    "Posturas en máquinas": 2.667,
+    "Máquinas por cantidad (m2)": 28.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10989,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-29",
+  "sheetLengthMm": 1360.0,
+  "sheetWidthMm": 379.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 104,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 840.05,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 2000.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 2,
+    "zoneTruckPrice": 150000.0
+   }
+  ],
+  "utilityPct": 15.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 641.546,
+   "finalPrice": 776.6084210526316
+  },
+  "port": {
+   "unitCost": 641.546,
+   "finalPrice": 776.608,
+   "lines": {
+    "Cartón corrugado": 432.995,
+    "Posturas en máquinas": 15.0,
+    "Máquinas por cantidad (m2)": 118.551,
+    "Flete": 75.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10990,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-29",
+  "sheetLengthMm": 290.0,
+  "sheetWidthMm": 75.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 84,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 583.08,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 12,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 5,
+    "tariff": {
+     "PrecioPorPedido": 8000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": null,
+     "Precio2": null,
+     "Cantidad3": null,
+     "Precio3": null
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 2000.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 2,
+    "zoneTruckPrice": 150000.0
+   }
+  ],
+  "utilityPct": 40.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 96.03200000000001,
+   "finalPrice": 141.521052631579
+  },
+  "port": {
+   "unitCost": 96.032,
+   "finalPrice": 141.521,
+   "lines": {
+    "Cartón corrugado": 12.682,
+    "Posturas en máquinas": 4.0,
+    "Máquinas por cantidad (m2)": 4.35,
+    "Flete": 75.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10991,
+  "proposal": "Propuesta 2",
+  "date": "2026-10-29",
+  "sheetLengthMm": 1170.0,
+  "sheetWidthMm": 354.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 115,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 564.0,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 22,
+    "tariff": {
+     "PrecioPorPedido": 5000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 150.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 7,
+    "tariff": {
+     "PrecioPorPedido": 0.0,
+     "Cantidad1": 1.0,
+     "Precio1": 300.0,
+     "Cantidad2": 999.0,
+     "Precio2": 250.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 200.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 3500.0,
+    "freightType": 1,
+    "truckType": 1,
+    "truckSharePct": 33.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 260000.0
+   }
+  ],
+  "utilityPct": 5.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 425.941,
+   "finalPrice": 470.7768421052631
+  },
+  "port": {
+   "unitCost": 425.213,
+   "finalPrice": 470.777,
+   "lines": {
+    "Cartón corrugado": 233.598,
+    "Posturas en máquinas": 1.429,
+    "Máquinas por cantidad (m2)": 165.672,
+    "Flete": 24.514
+   },
+   "costMatches": false
+  }
+ },
+ {
+  "quote": 10992,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-29",
+  "sheetLengthMm": 1500.0,
+  "sheetWidthMm": 365.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 115,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 564.0,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 3000.0,
+    "freightType": 1,
+    "truckType": 1,
+    "truckSharePct": 33.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 260000.0
+   }
+  ],
+  "utilityPct": 2.5,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 474.2790000000001,
+   "finalPrice": 511.7221052631579
+  },
+  "port": {
+   "unitCost": 473.315,
+   "finalPrice": 511.722,
+   "lines": {
+    "Cartón corrugado": 308.79,
+    "Posturas en máquinas": 10.0,
+    "Máquinas por cantidad (m2)": 125.925,
+    "Flete": 28.6
+   },
+   "costMatches": false
+  }
+ },
+ {
+  "quote": 10993,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-29",
+  "sheetLengthMm": 1170.0,
+  "sheetWidthMm": 400.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 115,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 564.0,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 22,
+    "tariff": {
+     "PrecioPorPedido": 5000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 150.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   },
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 2000.0,
+    "freightType": 1,
+    "truckType": 1,
+    "truckSharePct": 33.0,
+    "zoneLegacyId": 3,
+    "zoneTruckPrice": 260000.0
+   }
+  ],
+  "utilityPct": 0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 5.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 514.236,
+   "finalPrice": 541.301052631579
+  },
+  "port": {
+   "unitCost": 513.412,
+   "finalPrice": 541.301,
+   "lines": {
+    "Cartón corrugado": 263.952,
+    "Posturas en máquinas": 10.0,
+    "Máquinas por cantidad (m2)": 177.84,
+    "Impresión": 18.72,
+    "Flete": 42.9
+   },
+   "costMatches": false
+  }
+ },
+ {
+  "quote": 10994,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-30",
+  "sheetLengthMm": 1820.0,
+  "sheetWidthMm": 689.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 46,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 1292.98,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 7,
+    "tariff": {
+     "PrecioPorPedido": 0.0,
+     "Cantidad1": 1.0,
+     "Precio1": 300.0,
+     "Cantidad2": 999.0,
+     "Precio2": 250.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 200.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   },
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 1000.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 1,
+    "zoneTruckPrice": 130000.0
+   }
+  ],
+  "utilityPct": 30.0,
+  "discountPct": 0,
+  "surchargePct": 20.0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 2293.042,
+   "finalPrice": 3577.146
+  },
+  "port": {
+   "unitCost": 2293.042,
+   "finalPrice": 3577.146,
+   "lines": {
+    "Cartón corrugado": 1621.371,
+    "Posturas en máquinas": 15.0,
+    "Máquinas por cantidad (m2)": 476.512,
+    "Impresión": 50.159,
+    "Flete": 130.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10995,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-30",
+  "sheetLengthMm": 2180.0,
+  "sheetWidthMm": 1289.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 46,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 1292.98,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 7,
+    "tariff": {
+     "PrecioPorPedido": 0.0,
+     "Cantidad1": 1.0,
+     "Precio1": 300.0,
+     "Cantidad2": 999.0,
+     "Precio2": 250.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 200.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   },
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 1,
+    "zoneTruckPrice": 130000.0
+   }
+  ],
+  "utilityPct": 30.0,
+  "discountPct": 0,
+  "surchargePct": 0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 5103.509,
+   "finalPrice": 6634.562
+  },
+  "port": {
+   "unitCost": 5103.509,
+   "finalPrice": 6634.562,
+   "lines": {
+    "Cartón corrugado": 3633.3,
+    "Posturas en máquinas": 30.0,
+    "Máquinas por cantidad (m2)": 1067.808,
+    "Impresión": 112.401,
+    "Flete": 260.0
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10996,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-30",
+  "sheetLengthMm": 1060.0,
+  "sheetWidthMm": 369.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 104,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 840.05,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 1,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 200.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   },
+   {
+    "stage": 3,
+    "bocas": 1.0,
+    "machineLegacyId": 3,
+    "tariff": {
+     "PrecioPorPedido": 15000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 180.0,
+     "Cantidad2": 999.0,
+     "Precio2": 100.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 90.0
+    }
+   }
+  ],
+  "inks": [
+   {
+    "coveragePct": 100,
+    "pricePerM2At100": 20.0
+   }
+  ],
+  "deliveries": [
+   {
+    "quantity": 2600.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 100.0,
+    "zoneLegacyId": 2,
+    "zoneTruckPrice": 150000.0
+   }
+  ],
+  "utilityPct": 30.0,
+  "discountPct": 0,
+  "surchargePct": 10.0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 495.592,
+   "finalPrice": 708.697
+  },
+  "port": {
+   "unitCost": 495.592,
+   "finalPrice": 708.697,
+   "lines": {
+    "Cartón corrugado": 328.577,
+    "Posturas en máquinas": 11.538,
+    "Máquinas por cantidad (m2)": 89.962,
+    "Impresión": 7.823,
+    "Flete": 57.692
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10997,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-30",
+  "sheetLengthMm": 450.0,
+  "sheetWidthMm": 450.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 13,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 536.64,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 2,
+    "tariff": {
+     "PrecioPorPedido": 10000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 250.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 0.0,
+    "zoneLegacyId": 2,
+    "zoneTruckPrice": 150000.0
+   }
+  ],
+  "utilityPct": 100.0,
+  "discountPct": 0,
+  "surchargePct": 20.0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 179.295,
+   "finalPrice": 430.308
+  },
+  "port": {
+   "unitCost": 179.295,
+   "finalPrice": 430.308,
+   "lines": {
+    "Cartón corrugado": 108.67,
+    "Posturas en máquinas": 20.0,
+    "Máquinas por cantidad (m2)": 50.625
+   },
+   "costMatches": true
+  }
+ },
+ {
+  "quote": 10998,
+  "proposal": "Propuesta 1",
+  "date": "2026-10-30",
+  "sheetLengthMm": 450.0,
+  "sheetWidthMm": 450.0,
+  "wastePct": 0,
+  "boardGradeLegacyId": 13,
+  "boardTariff": {
+   "Cantidad1": 1.0,
+   "Precio1": 536.64,
+   "Cantidad2": null,
+   "Precio2": null,
+   "Cantidad3": null,
+   "Precio3": null,
+   "PrecioFijo": null
+  },
+  "stages": [
+   {
+    "stage": 1,
+    "bocas": 1.0,
+    "machineLegacyId": 11,
+    "tariff": null
+   },
+   {
+    "stage": 2,
+    "bocas": 1.0,
+    "machineLegacyId": 2,
+    "tariff": {
+     "PrecioPorPedido": 10000.0,
+     "Cantidad1": 1.0,
+     "Precio1": 250.0,
+     "Cantidad2": 999.0,
+     "Precio2": 130.0,
+     "Cantidad3": 1999.0,
+     "Precio3": 100.0
+    }
+   }
+  ],
+  "inks": [],
+  "deliveries": [
+   {
+    "quantity": 500.0,
+    "freightType": 1,
+    "truckType": 0,
+    "truckSharePct": 0.0,
+    "zoneLegacyId": 2,
+    "zoneTruckPrice": 150000.0
+   }
+  ],
+  "utilityPct": 100.0,
+  "discountPct": 0,
+  "surchargePct": 30.0,
+  "commissionPct": 0.0,
+  "extraCommissionPct": 0,
+  "indice": 100.0,
+  "expected": {
+   "unitCost": 179.295,
+   "finalPrice": 466.167
+  },
+  "port": {
+   "unitCost": 179.295,
+   "finalPrice": 466.167,
+   "lines": {
+    "Cartón corrugado": 108.67,
+    "Posturas en máquinas": 20.0,
+    "Máquinas por cantidad (m2)": 50.625
+   },
+   "costMatches": true
+  }
+ }
+]

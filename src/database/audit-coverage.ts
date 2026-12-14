@@ -73,6 +73,9 @@ export const AUDIT_REDACT: Record<string, string[]> = {
   // instead of nf_credentials' three text columns (model D-33).
   db_servers: ["adminCredentialCiphertext"],
   tenant_databases: ["credentialCiphertext"],
+  // motor-cotizacion I-12: the history of a quote is readable with
+  // `quotations.edit`, the cost is not.
+  quotation_proposals: ["unitCost", "costSnapshot"],
 };
 
 /**
@@ -158,6 +161,9 @@ export const AUDIT_PARENT: Record<string, AuditParent> = {
     grand: "supplier_purchase_orders",
     grandFk: "purchaseOrderId",
   },
+  // motor-cotizacion: proposals and inks are edited through their quotation.
+  quotation_proposals: { parent: "quotations", fk: "quotationId" },
+  quotation_inks: { parent: "quotations", fk: "quotationId" },
 };
 
 /**
@@ -280,6 +286,9 @@ export const ENTITY_READ_PERMISSION: Record<string, string | null> = {
   order_deliveries: "orders.edit", // deliveries of a quotation or a sales order
   product_stock: "product-stock.view",
   quotations: "quotations.edit",
+  quotation_proposals: "quotations.edit", // child of `quotations`
+  quotation_inks: "quotations.edit", // child of `quotations`
+  quote_tariffs: "quote-tariffs.edit",
   supplier_purchase_orders: "supplier-orders.plan",
   supplier_purchase_order_lines: "supplier-orders.plan", // child of `supplier_purchase_orders`
   supplier_receipts: "supplier-orders.plan", // child of `supplier_purchase_order_lines`
@@ -398,6 +407,7 @@ export const AUDIT_FK_TABLE: Record<string, string> = {
   productTypeId: "product_types",
   productionOrderId: "production_orders",
   productionRouteId: "production_routes",
+  quotationId: "quotations",
   purchaseOrderId: "supplier_purchase_orders",
   resolvedBy: "users",
   revokedBy: "users",

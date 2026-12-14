@@ -111,6 +111,7 @@ export class ProductionRouteController {
         description: stage.description ?? null,
         isCorrugation: stage.isCorrugation ?? false,
         setupTimeMinutes: stage.setupTimeMinutes ?? 0,
+        ...(stage.bocas !== undefined ? { bocas: stage.bocas } : {}),
         machineTypeId,
         machines,
         supplies,

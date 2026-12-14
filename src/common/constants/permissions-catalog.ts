@@ -525,6 +525,27 @@ export const MOBIUS_ADDED_PERMISSIONS: IPermissionConcept[] = [
     description: "Consulta del stock de productos recibidos de proveedores",
     area: "queries",
   },
+  {
+    // RW-only: a read-only variant of a visibility gate is meaningless.
+    code: "quotations.costs.view",
+    name: "Cotizaciones - Ver costos",
+    description:
+      "Ver el costo por caja y el desglose del cálculo de las propuestas de una cotización",
+    area: "queries",
+  },
+  {
+    code: "quote-tariffs.view",
+    name: "Tarifarios - Ver",
+    description: "Consulta de los tarifarios de cotización y sus versiones",
+    area: "sales-plus",
+  },
+  {
+    code: "quote-tariffs.edit",
+    name: "Tarifarios",
+    description:
+      "Alta, edición y baja de versiones de los tarifarios de cotización",
+    area: "sales-plus",
+  },
 ];
 
 /** Name of the protected all-permissions role seeded per company. */

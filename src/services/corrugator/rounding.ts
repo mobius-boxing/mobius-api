@@ -18,6 +18,16 @@ export function roundHalfEven(x: number): number {
   return floor % 2 === 0 ? floor : floor + 1;
 }
 
+/**
+ * Procusto `AuxiliaresNumericos.Redondear` = .NET `Math.Round(x, 3)`: scale by 10^digits, half-even, scale back.
+ * Rounding the exact decimal value instead fits the Corrunor golden set worse (112 vs 117 of 118). The one
+ * remaining 0.001 miss (quote 10970) comes from Procusto's 32-bit client keeping x87 extended precision.
+ */
+export function roundHalfEvenDigits(x: number, digits: number): number {
+  const p = Math.pow(10, digits);
+  return roundHalfEven(x * p) / p;
+}
+
 /** Solver.cs:430 `Math.Truncate(x / step + 0.5) * step`. */
 export const roundToStep = (x: number, step: number): number =>
   Math.trunc(x / step + 0.5) * step;

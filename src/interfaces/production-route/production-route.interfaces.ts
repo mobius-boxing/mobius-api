@@ -50,6 +50,8 @@ export interface IRouteStage {
   description?: string | null;
   isCorrugation?: boolean | null;
   setupTimeMinutes: number;
+  /** Boxes per sheet contributed by the stage; NULL counts as 1. Read only by quote costing. */
+  bocas?: number | null;
   machineTypeId?: number | null;
   machines: IStageMachine[];
   supplies: IStageSupply[];

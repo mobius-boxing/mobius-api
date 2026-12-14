@@ -306,12 +306,14 @@ const NO_READONLY_CASES: RouterCase[] = [
   // D-1: `parts` removed — `product/product.router.ts` gates on ONE code now
   // (`products.edit`, plus the dedicated approval/delete codes below), so it
   // moved out of MIXED_CODE_FILES into this single-code table. `POST
-  // /product/calculate` is a write call on `products.edit` too (I-14).
+  // /product/calculate` is gated on `products.edit` OR `quotations.edit`
+  // (motor-cotizacion D-31), so it is no longer a single-code write call: two
+  // plain `products.edit` writes remain, the any-of form is asserted below.
   {
     file: "product/product.router.ts",
     code: "products.edit",
     readonlyCalls: 3,
-    writeCalls: 3,
+    writeCalls: 2,
   },
 ];
 
@@ -368,6 +370,12 @@ describe("AC-4 — router → code mapping (static)", () => {
       expect(contents).not.toMatch(/requireAdmin\(/);
     },
   );
+
+  it("POST /product/calculate accepts products.edit or quotations.edit (D-31)", () => {
+    expect(read("product/product.router.ts")).toMatch(
+      /requirePermission\(\s*\[\s*"products\.edit"\s*,\s*"quotations\.edit"\s*\]\s*\)/,
+    );
+  });
 
   it.each(EXTRA_CODE_FILES)(
     "$file gates on its extra codes exactly",

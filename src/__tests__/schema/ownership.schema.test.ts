@@ -40,16 +40,16 @@ const describeIfLocalDb = isLocalDb ? describe : describe.skip;
  * `supplier_purchase_order_lines`, `supplier_receipts` — all `tenant`), plus
  * `usage_sessions` (usage-telemetry, 2026-12-14 — `tenant`).
  */
-const DOMAIN_TABLE_COUNT = 95;
+const DOMAIN_TABLE_COUNT = 98;
 /** db-per-company model D-3: the pre-fan-out names, per plane. */
 const DOMAIN_COUNTS: Record<DbKey, number> = {
   core: 16,
-  tenant: 79,
+  tenant: 82,
 };
 /** The names each plane holds, fan-out copies included (model placement table). */
 const PLANE_TABLE_COUNTS: Record<DbKey, number> = {
   core: 16,
-  tenant: 81,
+  tenant: 84,
 };
 /**
  * The two names that deliberately live in both planes (AC-2, model D-5/D-6):
@@ -58,7 +58,7 @@ const PLANE_TABLE_COUNTS: Record<DbKey, number> = {
 const FANNED_OUT_COPIES: Record<string, number> = { files: 2, audit_logs: 2 };
 /** Tenant tables per catalogue slug: ERP 53 + `files` + `audit_logs` under core. */
 const MODULE_COUNTS: Record<string, number> = {
-  core: 66,
+  core: 69,
   countdown: 9,
   "node-files": 6,
 };

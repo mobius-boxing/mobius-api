@@ -32,7 +32,8 @@ export class ProductRouter {
     this.router.post(
       "/calculate",
       authenticate,
-      requirePermission("products.edit"),
+      // Sellers derive the sheet of a product-less quote with it (D-31).
+      requirePermission(["products.edit", "quotations.edit"]),
       apiRateLimiter,
       this.productController.calculate.bind(this.productController),
     );

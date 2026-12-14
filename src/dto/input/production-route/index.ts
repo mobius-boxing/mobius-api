@@ -6,10 +6,7 @@ import {
 } from "../../../interfaces/production-route/production-route.interfaces";
 import { toNumberInput } from "../../../utils/numbers";
 import { requiredText } from "../shared/fieldValidators";
-import {
-  collect,
-  FieldValidationError,
-} from "../shared/ValidationError";
+import { collect, FieldValidationError } from "../shared/ValidationError";
 
 export interface IStageSupplyInput {
   /** Identity reference for the diff-and-upsert path (audit P1b); the API
@@ -33,6 +30,8 @@ export interface IStageInput {
   description?: string;
   isCorrugation?: boolean;
   setupTimeMinutes?: number;
+  /** `null` clears, absent keeps the stored value. */
+  bocas?: number | null;
   machineTypeUuid?: string;
   machines?: Array<{ machineUuid: string; isPrimary?: boolean }>;
   supplies?: IStageSupplyInput[];
@@ -46,6 +45,13 @@ export interface IStageInput {
 const asUuidRef = (value: unknown): string | undefined =>
   typeof value === "string" ? value : undefined;
 
+/** Absent key stays absent; an unparseable value becomes NaN so validation can reject it. */
+const sanitizeBocas = (value: unknown): { bocas?: number | null } => {
+  if (value === undefined) return {};
+  if (value === null || value === "") return { bocas: null };
+  return { bocas: toNumberInput(value) ?? Number.NaN };
+};
+
 const sanitizeStages = (stages: any): IStageInput[] | undefined => {
   if (!Array.isArray(stages)) return undefined;
   return stages.map((stage: any) => ({
@@ -54,6 +60,7 @@ const sanitizeStages = (stages: any): IStageInput[] | undefined => {
     description: stage?.description,
     isCorrugation: stage?.isCorrugation === true,
     setupTimeMinutes: toNumberInput(stage?.setupTimeMinutes) ?? 0,
+    ...sanitizeBocas(stage?.bocas),
     machineTypeUuid: stage?.machineTypeUuid,
     machines: Array.isArray(stage?.machines)
       ? stage.machines.map((m: any) => ({
@@ -103,6 +110,18 @@ const validateStages = (
         throw new FieldValidationError(
           `stages.${stageIndex}.setupTimeMinutes`,
           "Stage setup time must be non-negative",
+        );
+      });
+    }
+    if (
+      stage.bocas !== undefined &&
+      stage.bocas !== null &&
+      !(stage.bocas >= 0)
+    ) {
+      field(`stages.${stageIndex}.bocas`, () => {
+        throw new FieldValidationError(
+          `stages.${stageIndex}.bocas`,
+          "Stage bocas must be zero or greater",
         );
       });
     }

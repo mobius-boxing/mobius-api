@@ -83,6 +83,8 @@ const EXPECTED_REDACTIONS: Record<string, string[]> = {
   db_servers: ["adminCredentialCiphertext"],
   tenant_databases: ["credentialCiphertext"],
   user_devices: ["tokenHash"],
+  // motor-cotizacion I-12: cost leaves quotations only behind quotations.costs.view.
+  quotation_proposals: ["unitCost", "costSnapshot"],
 };
 
 describe("audit-triggers — §0 rule 6: no bare `?` in raw SQL", () => {

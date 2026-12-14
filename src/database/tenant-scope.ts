@@ -79,6 +79,10 @@ export const TENANT_SCOPE: Readonly<Record<string, TenantScopeEntry>> = {
   order_deliveries: { kind: "direct", column: "companyId" },
   product_stock: { kind: "direct", column: "companyId" },
   quotations: { kind: "direct", column: "companyId" },
+  // motor-cotizacion: every new table carries its own companyId.
+  quotation_proposals: { kind: "direct", column: "companyId" },
+  quotation_inks: { kind: "direct", column: "companyId" },
+  quote_tariffs: { kind: "direct", column: "companyId" },
   supplier_purchase_orders: { kind: "direct", column: "companyId" },
   supplier_purchase_order_lines: { kind: "direct", column: "companyId" },
   supplier_receipts: { kind: "direct", column: "companyId" },

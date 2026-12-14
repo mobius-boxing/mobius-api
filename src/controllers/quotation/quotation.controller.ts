@@ -15,14 +15,30 @@ import {
 import { CoreClient } from "../../services/core-client.service";
 import {
   IGenerateOrderResult,
+  IQuotation,
   IQuotationRow,
+  QUOTATION_SPEC_NUMBER_KEYS,
+  QUOTATION_SPEC_TEXT_KEYS,
 } from "../../interfaces/quotation/quotation.interfaces";
 import {
   QuotationApprovalInputDTO,
+  QuotationCostingFields,
+  QuotationCostingPreviewInputDTO,
   QuotationCreateInputDTO,
+  QuotationCreateProductInputDTO,
   QuotationGenerateOrderInputDTO,
   QuotationUpdateInputDTO,
+  SPEC_BODY_KEYS,
 } from "../../dto/input/quotation";
+import { QuoteCostingRuleError } from "../../services/quote-costing/quote-costing.errors";
+import { ProductController } from "../product/product.controller";
+import { ProductDAO } from "../../dao/product/product.dao";
+import {
+  CostingWrite,
+  ProposalWrite,
+  proposalView,
+} from "../../dao/quotation/quotation-costing.dao";
+import type { CostingProposalInput } from "../../services/quote-costing/quote-costing.resolver";
 
 /**
  * `/api/quotations` — hand-rolled rather than `BaseCrudController`: the
@@ -57,9 +73,56 @@ export class QuotationController {
       .json({ success: false, message, ...(code ? { code } : {}) });
   }
 
-  private invalid(req: Request, next: NextFunction, e: unknown): void {
+  /** A rule violation carries its own status and code; any other DTO throw is a plain 400. */
+  private invalid(
+    req: Request,
+    next: NextFunction,
+    e: unknown,
+    res?: Response,
+  ): void {
+    if (e instanceof QuoteCostingRuleError && res) {
+      return this.fail(res, e.status, e.message, e.code);
+    }
     req.statusCode = 400;
     next(new Error(e instanceof Error ? e.message : "Invalid request"));
+  }
+
+  /** Errors thrown by the write transaction (COSTING_INCOMPLETE, QUOTATION_ORDERED, ...) answer with their code. */
+  private forward(res: Response, next: NextFunction, err: unknown): void {
+    if (err instanceof QuoteCostingRuleError) {
+      return this.fail(res, err.status, err.message, err.code);
+    }
+    next(err);
+  }
+
+  /** `cost` leaves the API only for callers with `quotations.costs.view` (I-12). */
+  private async canViewCosts(req: Request): Promise<boolean> {
+    const user = req.user;
+    if (!user) return false;
+    return RbacService.userHasPermission(
+      user.userId,
+      user.role,
+      "quotations.costs.view",
+    );
+  }
+
+  private proposalWrites(
+    dto: QuotationCostingFields,
+    zoneIds: Map<string, number>,
+  ): ProposalWrite[] | undefined {
+    return dto.proposals?.map((p) => ({
+      uuid: p.uuid,
+      quantity: p.quantity,
+      freightType: p.freightType,
+      deliveryZoneId:
+        p.deliveryZoneUuid === null
+          ? null
+          : (zoneIds.get(p.deliveryZoneUuid.toLowerCase()) ?? null),
+      truckType: p.truckType,
+      truckSharePct: p.truckSharePct,
+      ...(p.typedPrice !== undefined ? { typedPrice: p.typedPrice } : {}),
+      isSelected: p.isSelected,
+    }));
   }
 
   /** The row, or a written 404. */
@@ -132,12 +195,29 @@ export class QuotationController {
     try {
       const companyId = this.companyOf(req, res);
       if (companyId === null) return;
-      const data = await this.dao.getByUuid(req.params.uuid, companyId);
+      const data = await this.dao.getByUuid(
+        req.params.uuid,
+        companyId,
+        await this.canViewCosts(req),
+      );
       if (!data) return this.fail(res, 404, "Quotation not found");
       res.status(200).json({ success: true, data });
     } catch (err) {
       next(err);
     }
+  }
+
+  /** Spec keys and a description only belong to a quote without a product (I-16, D-30). */
+  private specWithProduct(
+    dto: QuotationCostingFields,
+    hasProduct: boolean,
+  ): QuoteCostingRuleError | null {
+    if (!hasProduct || !dto.hasSpec) return null;
+    return new QuoteCostingRuleError(
+      400,
+      "SPEC_WITH_PRODUCT",
+      `${SPEC_BODY_KEYS.join(", ")} are accepted only while the quotation has no product`,
+    );
   }
 
   public async create(
@@ -152,13 +232,15 @@ export class QuotationController {
       try {
         dto = new QuotationCreateInputDTO(req.body).build();
       } catch (e) {
-        return this.invalid(req, next, e);
+        return this.invalid(req, next, e, res);
       }
+      const conflict = this.specWithProduct(dto, !!dto.productUuid);
+      if (conflict) return this.invalid(req, next, conflict, res);
 
       const refs = await this.dao.resolveReferences(
         companyId,
         dto.customerUuid!,
-        dto.productUuid!,
+        dto.productUuid,
       );
       if (!refs.ok) {
         if (refs.missing === "pairing") {
@@ -174,6 +256,16 @@ export class QuotationController {
           `${refs.missing === "customer" ? "Customer" : "Product"} not found`,
         );
       }
+      const costingRefs = await this.dao.resolveCostingRefs(companyId, {
+        modelUuid: dto.modelUuid,
+        corrugationUuid: dto.corrugationUuid,
+        productionRouteUuid: dto.productionRouteUuid,
+        colorUuids: dto.inks?.map((i) => i.colorUuid),
+        zoneUuids: dto.proposals?.flatMap((p) =>
+          p.deliveryZoneUuid ? [p.deliveryZoneUuid] : [],
+        ),
+      });
+      if (!costingRefs.ok) return this.fail(res, 404, costingRefs.message);
       const salesUserId = await this.resolveSalesUser(
         dto.salesUserUuid,
         companyId,
@@ -188,6 +280,7 @@ export class QuotationController {
       );
       if (deliveryRows === false) return;
 
+      const costing = this.costingWriteOf(dto, costingRefs);
       const uuid = uuidv4();
       await this.dao.create(
         {
@@ -196,6 +289,18 @@ export class QuotationController {
           number: await this.dao.nextNumber(companyId),
           customerId: refs.customerId,
           productId: refs.productId,
+          productDescription: refs.productId ? null : dto.productDescription,
+          modelId: refs.productId ? undefined : costingRefs.modelId,
+          mandatoryRotation: dto.mandatoryRotation,
+          ...dto.spec,
+          corrugationId: costingRefs.corrugationId,
+          productionRouteId: costingRefs.productionRouteId,
+          sheetLength: dto.sheetLength,
+          sheetWidth: dto.sheetWidth,
+          wastePct: dto.wastePct,
+          utilityPct: dto.utilityPct,
+          discountPct: dto.discountPct,
+          surchargePct: dto.surchargePct,
           quantity: dto.quantity,
           price: dto.price,
           deliveryDate: dto.deliveryDate ?? null,
@@ -205,14 +310,34 @@ export class QuotationController {
           createdByUser: req.user?.email ?? null,
         },
         deliveryRows,
+        costing,
       );
       res.status(201).json({
         success: true,
-        data: await this.dao.getByUuid(uuid, companyId),
+        data: await this.dao.getByUuid(
+          uuid,
+          companyId,
+          await this.canViewCosts(req),
+        ),
       });
     } catch (err) {
-      next(err);
+      this.forward(res, next, err);
     }
+  }
+
+  /** The inks/proposals a write carries, ids resolved; `undefined` when the body named neither. */
+  private costingWriteOf(
+    dto: QuotationCostingFields,
+    refs: { colorIds: Map<string, number>; zoneIds: Map<string, number> },
+  ): CostingWrite | undefined {
+    const inks = dto.inks?.map((i) => ({
+      colorId: refs.colorIds.get(i.colorUuid.toLowerCase())!,
+      coveragePct: i.coveragePct,
+    }));
+    const proposals = this.proposalWrites(dto, refs.zoneIds);
+    return inks === undefined && proposals === undefined
+      ? undefined
+      : { inks, proposals };
   }
 
   public async update(
@@ -237,20 +362,32 @@ export class QuotationController {
       try {
         dto = new QuotationUpdateInputDTO(req.body).build();
       } catch (e) {
-        return this.invalid(req, next, e);
+        return this.invalid(req, next, e, res);
       }
 
       // NoEditarAprobados: an approved quotation only accepts a status change.
-      const editsMoreThanStatus = [
-        dto.customerUuid,
-        dto.productUuid,
-        dto.quantity,
-        dto.price,
-        dto.deliveryDate,
-        dto.salesUserUuid,
-        dto.notes,
-        dto.deliveries,
-      ].some((v) => v !== undefined);
+      const editsMoreThanStatus =
+        dto.hasSpec ||
+        [
+          dto.customerUuid,
+          dto.productUuid,
+          dto.quantity,
+          dto.price,
+          dto.deliveryDate,
+          dto.salesUserUuid,
+          dto.notes,
+          dto.deliveries,
+          dto.corrugationUuid,
+          dto.productionRouteUuid,
+          dto.sheetLength,
+          dto.sheetWidth,
+          dto.wastePct,
+          dto.utilityPct,
+          dto.discountPct,
+          dto.surchargePct,
+          dto.inks,
+          dto.proposals,
+        ].some((v) => v !== undefined);
       if (row.approvedAt !== null && editsMoreThanStatus) {
         return this.fail(
           res,
@@ -261,14 +398,73 @@ export class QuotationController {
       }
 
       const stored = await this.dao.getByUuid(req.params.uuid, companyId);
-      const sameUuid = (a?: string, b?: string) =>
-        a === undefined || a.toLowerCase() === (b ?? "").toLowerCase();
+      const sameUuid = (a?: string | null, b?: string) =>
+        a === undefined || (a ?? "").toLowerCase() === (b ?? "").toLowerCase();
       if (!sameUuid(dto.customerUuid, stored?.customer?.uuid)) {
         return this.fail(res, 400, "Customer cannot be changed");
       }
-      if (!sameUuid(dto.productUuid, stored?.product?.uuid)) {
+      // A draft without a product may gain one; a stored product never changes (A1).
+      const storedProductUuid = stored?.product?.uuid;
+      if (storedProductUuid && !sameUuid(dto.productUuid, storedProductUuid)) {
         return this.fail(res, 400, "Product cannot be changed");
       }
+      const gainsProduct = !storedProductUuid && !!dto.productUuid;
+      const conflict = this.specWithProduct(
+        dto,
+        !!storedProductUuid || gainsProduct,
+      );
+      if (conflict) return this.invalid(req, next, conflict, res);
+      if ((stored?.proposals?.length ?? 0) > 0) {
+        if (dto.quantity !== undefined || dto.price !== undefined) {
+          return this.fail(
+            res,
+            400,
+            "quantity and price are mirrored from the selected proposal",
+            "MIRRORED_FIELD",
+          );
+        }
+      }
+      const description =
+        dto.productDescription !== undefined
+          ? dto.productDescription
+          : row.productDescription;
+      if (!storedProductUuid && !gainsProduct && !description?.trim()) {
+        return this.fail(
+          res,
+          400,
+          "A quotation needs a product or a description of the new box",
+          "PRODUCT_OR_DESCRIPTION_REQUIRED",
+        );
+      }
+
+      let productId: number | undefined;
+      if (gainsProduct) {
+        const linked = await this.dao.resolveReferences(
+          companyId,
+          stored!.customer!.uuid,
+          dto.productUuid,
+        );
+        if (!linked.ok) {
+          return linked.missing === "pairing"
+            ? this.fail(
+                res,
+                400,
+                "Product does not belong to the selected customer",
+              )
+            : this.fail(res, 404, "Product not found");
+        }
+        productId = linked.productId ?? undefined;
+      }
+      const costingRefs = await this.dao.resolveCostingRefs(companyId, {
+        modelUuid: dto.modelUuid,
+        corrugationUuid: dto.corrugationUuid,
+        productionRouteUuid: dto.productionRouteUuid,
+        colorUuids: dto.inks?.map((i) => i.colorUuid),
+        zoneUuids: dto.proposals?.flatMap((p) =>
+          p.deliveryZoneUuid ? [p.deliveryZoneUuid] : [],
+        ),
+      });
+      if (!costingRefs.ok) return this.fail(res, 404, costingRefs.message);
       const salesUserId = await this.resolveSalesUser(
         dto.salesUserUuid,
         companyId,
@@ -290,19 +486,36 @@ export class QuotationController {
         salesUserId,
         notes: dto.notes,
         status: dto.status,
+        productId,
+        productDescription: dto.productDescription,
+        modelId: costingRefs.modelId,
+        mandatoryRotation: dto.mandatoryRotation,
+        ...dto.spec,
+        corrugationId: costingRefs.corrugationId,
+        productionRouteId: costingRefs.productionRouteId,
+        sheetLength: dto.sheetLength,
+        sheetWidth: dto.sheetWidth,
+        wastePct: dto.wastePct,
+        utilityPct: dto.utilityPct,
+        discountPct: dto.discountPct,
+        surchargePct: dto.surchargePct,
       };
+      const costing = this.costingWriteOf(dto, costingRefs);
       if (
         Object.values(patch).every((v) => v === undefined) &&
-        deliveryRows === undefined
+        deliveryRows === undefined &&
+        costing === undefined
       ) {
         return this.fail(res, 400, "No updatable field was sent");
       }
+      // Every save of a costed quote recalculates (I-7); an approved one is read-only.
       await this.dao.update(
         row.id,
         patch,
         deliveryRows !== undefined
           ? { companyId, rows: deliveryRows }
           : undefined,
+        row.approvedAt === null ? (costing ?? {}) : undefined,
       );
       // C-8: a rejected quotation cannot stay approved.
       if (dto.status === "rejected" && row.approvedAt !== null) {
@@ -310,11 +523,251 @@ export class QuotationController {
       }
       res.status(200).json({
         success: true,
-        data: await this.dao.getByUuid(req.params.uuid, companyId),
+        data: await this.dao.getByUuid(
+          req.params.uuid,
+          companyId,
+          await this.canViewCosts(req),
+        ),
       });
     } catch (err) {
-      next(err);
+      this.forward(res, next, err);
     }
+  }
+
+  public async costingPreview(
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> {
+    try {
+      const companyId = this.companyOf(req, res);
+      if (companyId === null) return;
+      let dto: QuotationCostingPreviewInputDTO;
+      try {
+        dto = new QuotationCostingPreviewInputDTO(req.body).build();
+      } catch (e) {
+        return this.invalid(req, next, e, res);
+      }
+      const productId = dto.productUuid
+        ? await this.dao.productIdByUuid(dto.productUuid, companyId)
+        : null;
+      if (dto.productUuid && productId === null) {
+        return this.fail(res, 404, "Product not found");
+      }
+      const costingRefs = await this.dao.resolveCostingRefs(companyId, {
+        corrugationUuid: dto.corrugationUuid,
+        productionRouteUuid: dto.productionRouteUuid,
+        colorUuids: dto.inks?.map((i) => i.colorUuid),
+        zoneUuids: dto.proposals?.flatMap((p) =>
+          p.deliveryZoneUuid ? [p.deliveryZoneUuid] : [],
+        ),
+      });
+      if (!costingRefs.ok) return this.fail(res, 404, costingRefs.message);
+      const salesUserId = await this.resolveSalesUser(
+        dto.salesUserUuid,
+        companyId,
+        res,
+      );
+      if (salesUserId === false) return;
+
+      const proposals: CostingProposalInput[] = this.proposalWrites(
+        dto,
+        costingRefs.zoneIds,
+      )!;
+      const outcome = await this.dao.preview(companyId, {
+        productId,
+        corrugationId: costingRefs.corrugationId ?? undefined,
+        productionRouteId: costingRefs.productionRouteId ?? undefined,
+        sheetLength: dto.sheetLength ?? undefined,
+        sheetWidth: dto.sheetWidth ?? undefined,
+        wastePct: dto.wastePct,
+        utilityPct: dto.utilityPct,
+        discountPct: dto.discountPct,
+        surchargePct: dto.surchargePct,
+        salesUserId: salesUserId ?? null,
+        inks: dto.inks?.map((i) => ({
+          colorId: costingRefs.colorIds.get(i.colorUuid.toLowerCase())!,
+          coveragePct: i.coveragePct,
+        })),
+        proposals,
+      });
+      const includeCosts = await this.canViewCosts(req);
+      const selected = dto.proposals!.some((p) => p.isSelected)
+        ? dto.proposals!.findIndex((p) => p.isSelected)
+        : 0;
+      res.status(200).json({
+        success: true,
+        data: {
+          tariffDate: outcome.tariffDate,
+          boxesPerSheet: outcome.boxesPerSheet,
+          proposals: outcome.results.map((result, index) => {
+            const input = dto.proposals![index];
+            const zone = outcome.zones.find(
+              (z) => z.id === proposals[index].deliveryZoneId,
+            );
+            return proposalView(
+              {
+                quantity: input.quantity,
+                freightType: input.freightType,
+                deliveryZone: zone
+                  ? { uuid: zone.uuid, name: zone.code }
+                  : null,
+                truckType: input.truckType,
+                truckSharePct: input.truckSharePct,
+                unitCost: result.unitCost,
+                suggestedPrice: result.suggestedPrice,
+                typedPrice: input.typedPrice ?? null,
+                isSelected: index === selected,
+                snapshot: result.snapshot,
+              },
+              includeCosts,
+            );
+          }),
+        },
+      });
+    } catch (err) {
+      this.forward(res, next, err);
+    }
+  }
+
+  /**
+   * `POST /:uuid/product` (A1, D-26/D-27): creates the unapproved product from
+   * the quote's own spec through the existing product create — the product
+   * controller's `create` is invoked with a body built from the quote, so its
+   * validation, company scoping and box-weight rule apply unchanged — and
+   * links it. Its answer is passed through when it is not a 201; a request
+   * that answers >= 400 rolls the whole request back, product included (D-32).
+   */
+  public async createProduct(
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> {
+    try {
+      const companyId = this.companyOf(req, res);
+      if (companyId === null) return;
+      let dto: QuotationCreateProductInputDTO;
+      try {
+        dto = new QuotationCreateProductInputDTO(req.body).build();
+      } catch (e) {
+        return this.invalid(req, next, e, res);
+      }
+      const row = await this.loadRow(req, res, companyId);
+      if (!row) return;
+      if (row.salesOrderId !== null) {
+        return this.fail(
+          res,
+          409,
+          "The quotation already generated an order",
+          "QUOTATION_ORDERED",
+        );
+      }
+      if (row.productId !== null) {
+        return this.fail(
+          res,
+          409,
+          "The quotation already has a product",
+          "QUOTATION_HAS_PRODUCT",
+        );
+      }
+      const stored = await this.dao.getByUuid(req.params.uuid, companyId);
+      const source = await this.dao.getProductSource(row.id);
+      const body = this.productBodyOf(row, stored!, source, dto, companyId);
+
+      await this.dao.lockForProductLink(row.id);
+      const created = await this.runProductCreate(req, body);
+      if (created.error !== null) return next(created.error);
+      if (created.status !== 201) {
+        return void res.status(created.status).json(created.body);
+      }
+      const products = new ProductDAO();
+      const productId = await products.getIdByUuid(
+        (created.body as { data: { uuid: string } }).data.uuid,
+        companyId,
+      );
+      await this.dao.setProduct(row.id, productId!);
+      res.status(201).json({
+        success: true,
+        data: await this.dao.getByUuid(
+          req.params.uuid,
+          companyId,
+          await this.canViewCosts(req),
+        ),
+      });
+    } catch (err) {
+      this.forward(res, next, err);
+    }
+  }
+
+  private productBodyOf(
+    row: IQuotationRow,
+    stored: IQuotation,
+    source: Awaited<ReturnType<QuotationDAO["getProductSource"]>>,
+    dto: QuotationCreateProductInputDTO,
+    companyId: number,
+  ): Record<string, unknown> {
+    const body: Record<string, unknown> = {
+      companyId,
+      code: dto.code,
+      customerId: source.customerUuid,
+      description: row.productDescription,
+      colorCount: source.inkCount,
+      mandatoryRotation: row.mandatoryRotation,
+      sheetLength: row.sheetLength,
+      sheetWidth: row.sheetWidth,
+      ...(dto.clientCode ? { clientCode: dto.clientCode } : {}),
+      ...(source.modelUuid ? { modelUuid: source.modelUuid } : {}),
+      ...(source.corrugationUuid
+        ? { corrugationUuid: source.corrugationUuid }
+        : {}),
+      ...(source.productionRouteUuid
+        ? { productionRouteUuid: source.productionRouteUuid }
+        : {}),
+    };
+    const spec = stored.spec as unknown as Record<string, unknown>;
+    for (const key of [
+      ...QUOTATION_SPEC_NUMBER_KEYS,
+      ...QUOTATION_SPEC_TEXT_KEYS,
+    ]) {
+      if (spec[key] !== null && spec[key] !== undefined) body[key] = spec[key];
+    }
+    for (const key of ["sheetLength", "sheetWidth"]) {
+      if (body[key] === null || body[key] === undefined) delete body[key];
+    }
+    return body;
+  }
+
+  /** Runs the product controller's `create` against a captured response, so the caller decides what to answer. */
+  private async runProductCreate(
+    req: Request,
+    body: Record<string, unknown>,
+  ): Promise<{ status: number; body: unknown; error: unknown }> {
+    const captured = {
+      status: 200,
+      body: undefined as unknown,
+      error: null as unknown,
+    };
+    const response = {
+      status(code: number) {
+        captured.status = code;
+        return response;
+      },
+      json(payload: unknown) {
+        captured.body = payload;
+        return response;
+      },
+    };
+    const subRequest = Object.create(req, {
+      body: { value: body },
+    }) as Request;
+    await new ProductController().create(
+      subRequest,
+      response as unknown as Response,
+      (err?: unknown) => {
+        captured.error = err ?? null;
+      },
+    );
+    return captured;
   }
 
   public async setApproval(
@@ -486,6 +939,14 @@ export class QuotationController {
       }
       const row = await this.loadRow(req, res, companyId);
       if (!row) return;
+      if (row.productId === null) {
+        return this.fail(
+          res,
+          409,
+          "The quotation has no product yet: create it first (POST /quotations/:uuid/product)",
+          "QUOTATION_WITHOUT_PRODUCT",
+        );
+      }
 
       let salesOrderId: number;
       let salesOrderUuid: string;
@@ -584,7 +1045,11 @@ export class QuotationController {
       );
       await setAuditAction("quotation.generate-order");
 
-      const quotation = await this.dao.getByUuid(req.params.uuid, companyId);
+      const quotation = await this.dao.getByUuid(
+        req.params.uuid,
+        companyId,
+        await this.canViewCosts(req),
+      );
       const delivery = dto.deliveryDate ?? row.deliveryDate;
       let productionOrders: IGenerateOrderResult["productionOrders"] = [];
       try {
